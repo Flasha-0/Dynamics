@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الديناميكا التفاعلي – v2.1 | كلية التربية – جامعة سوهاج</title>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  FLASHASYS v5.0 – CRIMSON INK HYDRATION        -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Flasha-0/flasha-design-system@main/flasha-styles.css">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#8B1E47">
+
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+            options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async>
+    </script>
+    <style>
+        /* ═══════════════════════════════════════════════════════════
+           FLASHASYS v5.0 – CRIMSON INK DESIGN TOKENS
+           ═══════════════════════════════════════════════════════════ */
+        :root {
+            /* Crimson Ink Core Palette */
+            --cr-deep: #1a0a0f;
+            --cr-base: #2d0f18;
+            --cr-surface: #3a1520;
+            --cr-elevated: #471c2a;
+            --cr-primary: #8B1E47;
+            --cr-primary-glow: #A8324E;
+            --cr-accent: #C8415A;
+            --cr-ink: #e8d5d0;
+            --cr-ink-dim: #b8958e;
+            --cr-rose: #d4a08a;
+            --cr-rose-light: #e8c8b8;
+            --cr-gold: #c88b5e;
+            --cr-gold-light: #e0b08a;
+            --cr-correct: #3a7d4a;
+            --cr-correct-bg: #1a2e1e;
+            --cr-wrong: #c0393b;
+            --cr-wrong-bg: #2e1a1a;
+            --cr-hint: #c87a3a;
+            --cr-hint-bg: #2e2018;
+            --cr-info: #6a9ec8;
+            --cr-info-bg: #18202a;
+            --cr-streak: #d44a4a;
+
+            /* Legacy token mapping (preserved for compatibility) */
+            --bg: #1a0d12;
+            --surface: #241218;
+            --primary: #8B1E47;
+            --primary-light: #A8324E;
+            --gold: #c88b5e;
+            --gold-light: #e0b08a;
+            --text: #e8d5d0;
+            --text-light: #b8958e;
+            --border: #3a2028;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.5);
+            --radius: 10px;
+            --radius-sm: 6px;
+            --sidebar-width: 290px;
+            --correct: #3a7d4a;
+            --correct-bg: #1a2e1e;
+            --wrong: #c0393b;
+            --wrong-bg: #2e1a1a;
+            --hint-color: #c87a3a;
+            --hint-bg: #2e2018;
+            --info: #6a9ec8;
+            --info-bg: #18202a;
+            --streak: #d44a4a;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --navigator-size: 36px;
+        }
+        .dark-mode {
+            --bg: #0d0609;
+            --surface: #1a0d12;
+            --primary: #9b3052;
+            --primary-light: #b8405e;
+            --gold: #d4956a;
+            --gold-light: #e8b898;
+            --text: #f0e0d8;
+            --text-light: #c8a098;
+            --border: #4a2835;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.6);
+            --correct-bg: #1a2e1e;
+            --wrong-bg: #2e1a1a;
+            --hint-bg: #2e2018;
+            --info-bg: #18202a;
+        }
+        .dark-mode .option-card {
+            background: #2d151c;
+            border-color: #4a2530;
+        }
+        .dark-mode .option-card:hover:not(.disabled) {
+            background: #3a1a24;
+        }
+        .dark-mode .formula-box {
+            background: #1e1015;
+            border-color: #4a2530;
+        }
+        .dark-mode .note {
+            background: #2d151c;
+        }
+        .dark-mode .definition {
+            background: #1a2e1e;
+        }
+        .dark-mode .example {
+            background: #18202a;
+        }
+        .dark-mode .exercise-box {
+            background: #2e1a1a;
+        }
+        .dark-mode .solution {
+            background: #1a2e1e;
+            border-color: #3a5a3a;
+        }
+        .dark-mode .nav-bubble {
+            background: #2d151c;
+        }
+        .dark-mode .nav-bubble.unanswered {
+            background: #2d151c;
+            border-color: #4a2530;
+        }
+        .dark-mode .option-bullet {
+            background: #4a2530;
+            color: #e8d5d0;
+        }
+        .dark-mode .review-item {
+            background: #2d151c;
+        }
+        .dark-mode table tr:nth-child(even) td {
+            background: #2d151c;
+        }
+        .dark-mode .hero {
+            background: linear-gradient(135deg, #1a0a0f 0%, #2d0f18 40%, #3a1520 100%);
+        }
+        .dark-mode .hero h1 {
+            color: #e8d5d0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Tahoma', 'Cairo', 'Noto Naskh Arabic', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 2;
+            font-size: 16px;
+            display: flex;
+            min-height: 100vh;
+            transition: background var(--transition), color var(--transition);
+        }
+
+        /* ── SIDEBAR – Crimson Ink Deep ── */
+        .sidebar {
+            width: var(--sidebar-width);
+            min-width: var(--sidebar-width);
+            background: linear-gradient(180deg, #1a0a0f 0%, #2d0f18 40%, #3a1520 100%);
+            color: #e8d5d0;
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+            box-shadow: var(--shadow-lg);
+            border-left: 3px solid var(--cr-primary);
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar-header {
+            padding: 20px 15px;
+            text-align: center;
+            border-bottom: 1px solid rgba(200, 139, 94, 0.2);
+            background: rgba(0, 0, 0, 0.3);
+        }
+        .sidebar-header h2 {
+            font-size: 1.1rem;
+            color: var(--cr-rose-light);
+            margin: 0;
+        }
+        .sidebar-header p {
+            font-size: 0.7rem;
+            color: var(--cr-ink-dim);
+            margin: 5px 0 0;
+        }
+        .sidebar-nav {
+            list-style: none;
+            padding: 8px 0;
+            flex: 1;
+        }
+        .sidebar-nav .section-title {
+            font-weight: bold;
+            color: var(--cr-gold);
+            padding: 12px 18px 6px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(200, 139, 94, 0.15);
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+        .sidebar-nav li a {
+            display: block;
+            padding: 9px 18px;
+            color: #d5c8c0;
+            text-decoration: none;
+            font-size: 0.85rem;
+            border-right: 3px solid transparent;
+            transition: var(--transition);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .sidebar-nav li a:hover,
+        .sidebar-nav li a.active {
+            background: rgba(139, 30, 71, 0.2);
+            color: var(--cr-rose-light);
+            border-right-color: var(--cr-primary);
+        }
+
+        /* ── MAIN ── */
+        .main {
+            flex: 1;
+            margin-right: var(--sidebar-width);
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* ── HERO – Crimson Ink Gradient ── */
+        .hero {
+            background: linear-gradient(135deg, #1f0d15 0%, #2d0f18 40%, #3a1520 100%);
+            padding: 28px 25px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--cr-primary);
+            position: relative;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--cr-primary-glow), transparent);
+            opacity: 0.6;
+        }
+        .hero h1 {
+            font-size: 1.8rem;
+            color: var(--cr-rose-light);
+            margin: 0 0 4px;
+        }
+        .hero .badge {
+            display: inline-block;
+            background: var(--cr-primary);
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin: 4px;
+        }
+        .hero .badge.gold {
+            background: var(--cr-gold);
+            color: #1a0a0f;
+        }
+        .content {
+            padding: 20px 25px 40px;
+        }
+
+        /* ── CHAPTER SECTIONS ── */
+        section.chapter {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px 22px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+            scroll-margin-top: 20px;
+            transition: box-shadow var(--transition);
+        }
+        section.chapter:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        section.chapter h2 {
+            font-size: 1.4rem;
+            color: var(--cr-rose-light);
+            border-bottom: 2px solid var(--cr-primary);
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .ch-num {
+            background: var(--cr-primary);
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+        h3 {
+            font-size: 1.15rem;
+            color: var(--cr-rose);
+            margin: 16px 0 8px;
+            border-right: 4px solid var(--cr-primary);
+            padding-right: 12px;
+        }
+        h4 {
+            font-size: 1rem;
+            color: var(--text);
+            margin: 12px 0 6px;
+        }
+
+        /* ── FORMULA BOX ── */
+        .formula-box {
+            background: #1e1015;
+            border: 1px dashed #5a3040;
+            border-radius: var(--radius-sm);
+            padding: 14px 18px;
+            margin: 12px 0;
+            overflow-x: auto;
+            direction: ltr;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        .formula-box.rtl {
+            direction: rtl;
+            text-align: right;
+        }
+
+        /* ── NOTE / DEFINITION / EXAMPLE / EXERCISE ── */
+        .note,
+        .definition,
+        .example,
+        .exercise-box {
+            padding: 14px 18px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 14px 0;
+            font-size: 0.93rem;
+        }
+        .note {
+            background: #2d151c;
+            border-right: 5px solid var(--cr-gold);
+        }
+        .definition {
+            background: #1a2e1e;
+            border-right: 5px solid #3a7d4a;
+        }
+        .example {
+            background: #18202a;
+            border-right: 5px solid #6a9ec8;
+        }
+        .exercise-box {
+            background: #2e1a1a;
+            border-right: 5px solid #c0393b;
+        }
+        .solution {
+            background: #1a2e1e;
+            border: 1px solid #3a5a3a;
+            padding: 12px 16px;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+        .solution::before {
+            content: "🔍 الحل:";
+            font-weight: bold;
+            color: #3a7d4a;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        /* ── TABLES ── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.85rem;
+        }
+        table th,
+        table td {
+            border: 1px solid var(--border);
+            padding: 8px 12px;
+            text-align: center;
+        }
+        table th {
+            background: var(--cr-primary);
+            color: #fff;
+        }
+        table tr:nth-child(even) td {
+            background: #1e1015;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 20px 0;
+        }
+
+        /* ── QUIZ CONTAINER ── */
+        .quiz-container {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 20px 22px;
+            margin: 16px 0;
+            border: 2px solid var(--cr-primary);
+        }
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .quiz-header .q-meta {
+            font-weight: bold;
+            color: var(--cr-rose);
+            font-size: 0.9rem;
+        }
+        .quiz-header .q-timer {
+            background: var(--cr-primary);
+            color: #fff;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        .quiz-navigator {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 12px 0;
+            flex-wrap: wrap;
+        }
+        .nav-bubble {
+            width: var(--navigator-size);
+            height: var(--navigator-size);
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            background: #2d151c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all var(--transition);
+            color: var(--text);
+        }
+        .nav-bubble.current {
+            border-color: var(--cr-info);
+            background: var(--cr-info-bg);
+            color: var(--cr-info);
+            box-shadow: 0 0 0 3px rgba(106, 158, 200, 0.2);
+        }
+        .nav-bubble.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct);
+            color: var(--correct);
+        }
+        .nav-bubble.wrong {
+            background: var(--wrong-bg);
+            border-color: var(--wrong);
+            color: var(--wrong);
+        }
+        .nav-bubble.skipped {
+            background: #2e2018;
+            border-color: #c87a3a;
+            color: #c87a3a;
+        }
+        .nav-bubble.unanswered {
+            background: #2d151c;
+            border-color: #4a2530;
+        }
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin: 16px 0;
+            color: var(--text);
+            line-height: 1.8;
+        }
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 16px 0;
+        }
+        .option-card {
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 0;
+            overflow: hidden;
+            transition: all var(--transition);
+            cursor: pointer;
+            background: #2d151c;
+        }
+        .option-card:hover:not(.disabled) {
+            border-color: var(--cr-primary-glow);
+            transform: translateX(-4px);
+        }
+        .option-card.disabled {
+            pointer-events: none;
+            opacity: 0.85;
+        }
+        .option-card.correct {
+            border-color: var(--correct);
+            background: var(--correct-bg);
+        }
+        .option-card.wrong {
+            border-color: var(--wrong);
+            background: var(--wrong-bg);
+        }
+        .option-header {
+            display: flex;
+            align-items: center;
+            padding: 14px 16px;
+            gap: 10px;
+        }
+        .option-bullet {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #4a2530;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: var(--cr-rose-light);
+            flex-shrink: 0;
+        }
+        .option-text {
+            flex: 1;
+            font-size: 0.95rem;
+        }
+        .option-badge {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .option-card.correct .option-badge {
+            background: var(--correct);
+            color: #fff;
+        }
+        .option-card.wrong .option-badge {
+            background: var(--wrong);
+            color: #fff;
+        }
+        .option-card.silent-wrong .option-badge {
+            background: #5a5a5a;
+            color: #fff;
+        }
+        .option-explanation {
+            padding: 0 16px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            background: rgba(26, 10, 15, 0.7);
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+        .option-card.expanded .option-explanation {
+            max-height: 300px;
+            padding: 12px 16px;
+        }
+        .option-explanation::before {
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        .option-card.correct .option-explanation::before {
+            content: "📖";
+            color: var(--correct);
+        }
+        .option-card.wrong .option-explanation::before {
+            content: "❌";
+            color: var(--wrong);
+        }
+        .option-card.silent-wrong .option-explanation::before {
+            content: "💭";
+            color: #888;
+        }
+        .quiz-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* ── BUTTONS – Crimson Ink ── */
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: all var(--transition);
+            font-family: inherit;
+            background: #3a2028;
+            color: var(--text);
+        }
+        .btn-primary {
+            background: var(--cr-primary);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--cr-primary-glow);
+            transform: translateY(-2px);
+        }
+        .btn-hint {
+            background: var(--cr-hint);
+            color: #fff;
+        }
+        .btn-hint:disabled {
+            background: #5a4a3a;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .btn-next {
+            background: var(--cr-gold);
+            color: #1a0a0f;
+        }
+        .btn-next:hover {
+            background: var(--cr-gold-light);
+            transform: translateY(-2px);
+        }
+
+        .hint-box {
+            background: var(--hint-bg);
+            border-right: 5px solid var(--hint-color);
+            padding: 10px 16px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 10px 0;
+            animation: fadeIn 0.3s;
+        }
+        .streak-badge {
+            background: var(--streak);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            animation: popIn 0.3s;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes popIn {
+            0% {
+                transform: scale(0.5);
+            }
+            70% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        .review-item {
+            background: #2d151c;
+            border: 1px solid var(--border);
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: var(--radius-sm);
+        }
+        .result-card {
+            text-align: center;
+            padding: 20px;
+        }
+        .result-card .big-score {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--cr-gold);
+        }
+        .bar-container {
+            background: #3a2028;
+            border-radius: 10px;
+            height: 20px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s ease;
+            background: linear-gradient(90deg, #3a7d4a, #4a9a5a);
+        }
+        .grade.excellent {
+            color: #3a7d4a;
+        }
+        .grade.good {
+            color: #6a9ec8;
+        }
+        .grade.fair {
+            color: #c87a3a;
+        }
+        .grade.poor {
+            color: #c0393b;
+        }
+        .symbol-glossary-table td:first-child {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--cr-rose);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width:768px) {
+            .sidebar {
+                transform: translateX(100%);
+                width: 260px;
+                min-width: 260px;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main {
+                margin-right: 0;
+            }
+            .content {
+                padding: 14px 8px;
+            }
+            .hero h1 {
+                font-size: 1.3rem;
+            }
+            .mobile-toggle {
+                display: block !important;
+            }
+        }
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 200;
+            background: var(--cr-primary);
+            color: #fff;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-lg);
+        }
+        .dark-toggle {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 300;
+            background: var(--surface);
+            border: 2px solid var(--cr-gold);
+            color: var(--text);
+            padding: 8px 12px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .dark-toggle:hover {
+            background: var(--cr-gold);
+            color: #1a0a0f;
+        }
+        .font-controls {
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
+            margin-right: 10px;
+        }
+        .font-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 2px 8px;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            color: var(--text);
+        }
+        .font-btn:hover {
+            background: var(--cr-primary);
+            color: #fff;
+        }
+        .save-indicator {
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--correct);
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            z-index: 400;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .save-indicator.show {
+            opacity: 1;
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: var(--cr-gold);
+            color: #1a0a0f;
+            border: none;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.4rem;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body>
+    <button class="mobile-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="القائمة">☰ القائمة</button>
+    <button class="dark-toggle" id="darkToggle" onclick="toggleDarkMode()">🌙 Dark</button>
+    <div class="save-indicator" id="saveIndicator">💾 تم الحفظ</div>
+    <button class="back-to-top" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>⚡ الديناميكا v2.1</h2>
+            <p>كلية التربية – جامعة سوهاج<br>دليل الرموز + اختبارات</p>
+        </div>
+        <ul class="sidebar-nav">
+            <li class="section-title">📖 دليل الرموز</li>
+            <li><a href="#glossary">🔤 قاموس الرموز والمصطلحات</a></li>
+            <li class="section-title">📖 الشرح النظري</li>
+            <li><a href="#intro">📌 المقدمة والأسس</a></li>
+            <li><a href="#mathsummary">🔢 ملخص رياضي</a></li>
+            <li><a href="#ch3">📏 الحركة في خط مستقيم</a></li>
+            <li><a href="#ch4">📐 الحركة في مستوى</a></li>
+            <li><a href="#ch5">⚖️ قوانين نيوتن والقوى</a></li>
+            <li><a href="#ch6">🎯 المقذوفات</a></li>
+            <li><a href="#ch7">〰️ الحركة التوافقية البسيطة</a></li>
+            <li><a href="#ch9">⚡ الشغل والطاقة</a></li>
+            <li class="section-title">✏️ التمارين والحلول</li>
+            <li><a href="#ex-ch3">📝 تمارين خط مستقيم</a></li>
+            <li><a href="#ex-ch4">📝 تمارين مستوى</a></li>
+            <li><a href="#ex-ch5">📝 تمارين نيوتن</a></li>
+            <li><a href="#ex-ch6">📝 تمارين المقذوفات</a></li>
+            <li><a href="#ex-ch7">📝 تمارين التوافقية</a></li>
+            <li><a href="#ex-ch9">📝 تمارين الشغل والطاقة</a></li>
+            <li class="section-title">🎮 الاختبارات التفاعلية v2.1</li>
+            <li><a href="#quiz-all">🏆 كل الاختبارات مجمعة</a></li>
+            <li><a href="#quiz-ch3">❓ اختبار الحركة في خط</a></li>
+            <li><a href="#quiz-ch4">❓ اختبار الحركة في مستوى</a></li>
+            <li><a href="#quiz-ch5">❓ اختبار قوانين نيوتن</a></li>
+            <li><a href="#quiz-ch6">❓ اختبار المقذوفات</a></li>
+            <li><a href="#quiz-ch7">❓ اختبار التوافقية</a></li>
+            <li><a href="#quiz-ch9">❓ اختبار الشغل والطاقة</a></li>
+            <li style="margin-top:10px;"><a href="#" onclick="resetAllProgress()" style="color:#c0393b;">🗑️ مسح التقدم المحفوظ</a></li>
+        </ul>
+        <div style="padding:10px;text-align:center;font-size:0.65rem;color:#8a6a75;">© 2026 · قسم الرياضيات · جامعة سوهاج</div>
+    </aside>
+
+    <main class="main">
+        <div class="hero">
+            <h1>⚡ نظام الاختبارات التفاعلي v2.1 ⚡</h1>
+            <span class="badge">الديناميكا</span>
+            <span class="badge gold">الفرقة الأولى - رياضيات</span>
+            <p style="margin-top:8px;color:var(--text-light);">شرح كامل · تمارين محلولة · دليل الرموز · 60 سؤالاً تفاعلياً</p>
+            <div class="font-controls" style="display:inline-flex;margin-top:10px;">
+                <span style="font-size:0.8rem;">🔤 حجم الخط:</span>
+                <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+                <button class="font-btn" onclick="changeFontSize(0)">A</button>
+                <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+            </div>
+        </div>
+        <div class="content">
+
+            <!-- ======================== GLOSSARY ======================== -->
+            <section class="chapter" id="glossary">
+                <h2><span class="ch-num">🔤</span> دليل الرموز والمصطلحات</h2>
+                <p style="margin-bottom:16px;">يحتوي هذا القسم على جميع الرموز المستخدمة في الكتاب مع معانيها ووحداتها.</p>
+                <h3>١. رموز الكينماتيكا</h3>
+                <table class="symbol-glossary-table">
+                    <thead><tr><th>الرمز</th><th>المعنى</th><th>الوحدة</th><th>ملاحظات</th></tr></thead>
+                    <tbody>
+                        <tr><td>$x, y, z$</td><td>الإحداثيات المكانية (الموضع)</td><td>cm, ft, m</td><td>دوال في الزمن $t$</td></tr>
+                        <tr><td>$t$</td><td>الزمن</td><td>sec</td><td>المتغير المستقل</td></tr>
+                        <tr><td>$v = \dot{x}$</td><td>السرعة</td><td>cm/sec, ft/sec</td><td>المشتقة الأولى للموضع</td></tr>
+                        <tr><td>$f = a = \ddot{x}$</td><td>العجلة</td><td>cm/sec², ft/sec²</td><td>المشتقة الثانية للموضع</td></tr>
+                        <tr><td>$V_0$</td><td>السرعة الابتدائية</td><td>cm/sec, ft/sec</td><td>عند $t = 0$</td></tr>
+                        <tr><td>$\alpha$</td><td>عجلة منتظمة / زاوية القذف</td><td>cm/sec² / rad</td><td>حسب السياق</td></tr>
+                        <tr><td>$g$</td><td>عجلة الجاذبية</td><td>980 cm/sec² / 32 ft/sec²</td><td>ثابت</td></tr>
+                        <tr><td>$s$</td><td>طول القوس</td><td>cm, ft</td><td>في الإحداثيات الذاتية</td></tr>
+                        <tr><td>$r$</td><td>البعد القطبي</td><td>cm, ft</td><td>في الإحداثيات القطبية</td></tr>
+                        <tr><td>$\theta$</td><td>الإزاحة الزاوية</td><td>rad</td><td></td></tr>
+                        <tr><td>$\omega = \dot{\theta}$</td><td>السرعة الزاوية</td><td>rad/sec</td><td></td></tr>
+                        <tr><td>$\rho$</td><td>نصف قطر التقوس</td><td>cm, ft</td><td>$\rho = \frac{(1+y'^2)^{3/2}}{|y''|}$</td></tr>
+                        <tr><td>$\psi$</td><td>زاوية ميل المماس</td><td>rad</td><td>في الإحداثيات الذاتية</td></tr>
+                    </tbody>
+                </table>
+                <h3>٢. رموز الكينتيكا والقوى</h3>
+                <table class="symbol-glossary-table">
+                    <thead><tr><th>الرمز</th><th>المعنى</th><th>الوحدة</th><th>ملاحظات</th></tr></thead>
+                    <tbody>
+                        <tr><td>$m$</td><td>الكتلة</td><td>gm, kg, lb</td><td></td></tr>
+                        <tr><td>$F$</td><td>القوة</td><td>dyne, N, poundal</td><td>$F = m f$</td></tr>
+                        <tr><td>$T$</td><td>الشد في خيط</td><td>dyne, N</td><td></td></tr>
+                        <tr><td>$R, N$</td><td>رد الفعل العمودي</td><td>dyne, N</td><td></td></tr>
+                        <tr><td>$w = mg$</td><td>وزن الجسم</td><td>dyne, N</td><td></td></tr>
+                        <tr><td>$k$</td><td>معامل الصلابة</td><td>dyne/cm</td><td>$T = kx$</td></tr>
+                        <tr><td>$\lambda$</td><td>معامل المرونة</td><td>dyne</td><td>$T = \frac{\lambda}{l}x$</td></tr>
+                        <tr><td>$l$</td><td>الطول الطبيعي للخيط</td><td>cm, ft</td><td></td></tr>
+                        <tr><td>$\mu$</td><td>معامل الاحتكاك</td><td>بدون وحدة</td><td>$f_k = \mu N$</td></tr>
+                        <tr><td>$G$</td><td>ثابت الجذب العام</td><td>$6.673 \times 10^{-8}$</td><td>$F = G m_1 m_2 / r^2$</td></tr>
+                    </tbody>
+                </table>
+                <h3>٣. رموز الطاقة والشغل</h3>
+                <table class="symbol-glossary-table">
+                    <thead><tr><th>الرمز</th><th>المعنى</th><th>الوحدة</th><th>ملاحظات</th></tr></thead>
+                    <tbody>
+                        <tr><td>$T$</td><td>طاقة الحركة</td><td>erg, Joule</td><td>$T = \frac{1}{2}mv^2$</td></tr>
+                        <tr><td>$V, U$</td><td>طاقة الوضع (الجهد)</td><td>erg, Joule</td><td>$U = \frac{1}{2}kx^2$</td></tr>
+                        <tr><td>$E$</td><td>الطاقة الكلية</td><td>erg, Joule</td><td>$E = T + V$</td></tr>
+                        <tr><td>$U_{12}$</td><td>الشغل المبذول</td><td>erg, Joule</td><td>$U_{12} = \int \vec{F}\cdot d\vec{r}$</td></tr>
+                    </tbody>
+                </table>
+                <h3>٤. رموز الحركة التوافقية البسيطة</h3>
+                <table class="symbol-glossary-table">
+                    <thead><tr><th>الرمز</th><th>المعنى</th><th>الوحدة</th><th>ملاحظات</th></tr></thead>
+                    <tbody>
+                        <tr><td>$\omega$</td><td>التردد الزاوي</td><td>rad/sec</td><td>$\omega = 2\pi\nu = \sqrt{k/m}$</td></tr>
+                        <tr><td>$a$</td><td>سعة الذبذبة</td><td>cm, ft</td><td>أقصى إزاحة</td></tr>
+                        <tr><td>$\tau$</td><td>الزمن الدوري</td><td>sec</td><td>$\tau = 2\pi/\omega$</td></tr>
+                        <tr><td>$\nu$</td><td>التردد</td><td>Hz (sec⁻¹)</td><td>$\nu = 1/\tau$</td></tr>
+                    </tbody>
+                </table>
+                <h3>٥. رموز رياضية عامة</h3>
+                <table class="symbol-glossary-table">
+                    <thead><tr><th>الرمز</th><th>المعنى</th><th>ملاحظات</th></tr></thead>
+                    <tbody>
+                        <tr><td>$\dot{x}$</td><td>المشتقة الأولى بالنسبة للزمن</td><td>$\dot{x} = dx/dt$</td></tr>
+                        <tr><td>$\ddot{x}$</td><td>المشتقة الثانية بالنسبة للزمن</td><td>$\ddot{x} = d^2x/dt^2$</td></tr>
+                        <tr><td>$\int$</td><td>علامة التكامل</td><td>عملية عكسية للتفاضل</td></tr>
+                        <tr><td>$\vec{F}, \mathbf{F}$</td><td>متجه (كمية متجهة)</td><td>له مقدار واتجاه</td></tr>
+                        <tr><td>$\vec{i}, \vec{j}, \vec{k}$</td><td>متجهات الوحدة</td><td>في اتجاهات $x,y,z$</td></tr>
+                        <tr><td>$\nabla\times\vec{F}$</td><td>دوران المتجه</td><td>يساوي صفراً للقوى المحافظة</td></tr>
+                        <tr><td>$\nabla V$</td><td>تدرج دالة الجهد</td><td>$\vec{F} = -\nabla V$</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- ========== THEORY SECTIONS ========== -->
+            <section class="chapter" id="intro">
+                <h2><span class="ch-num">📌</span> المقدمة – الرؤية والرسالة</h2>
+                <div class="note"><strong>الرؤية:</strong> أن تكون كلية العلوم بجامعة سوهاج رائدة في مجالات التعليم والبحث العلمي وخدمة المجتمع المحلي والدولي.</div>
+                <div class="note"><strong>الرسالة:</strong> تلتزم كلية العلوم بتقديم برامج تعليمية لإعداد خريج متميز في العلوم الأساسية والتطبيقية يناسب سوق العمل، وباحثين ذوي كفاءة عالية للمساهمة في البحث العلمي وخدمات مجتمعية تدعم التنمية المستدامة وفق رؤية مصر 2030.</div>
+                <p><strong>الميكانيكا</strong> تنقسم إلى <strong>الديناميكا</strong> و<strong>الاستاتيكا</strong>. والديناميكا تنقسم إلى <strong>الكينماتيكا</strong> (وصف الحركة) و<strong>الكينتيكا</strong> (دراسة مسببات الحركة).</p>
+            </section>
+
+            <section class="chapter" id="mathsummary">
+                <h2><span class="ch-num">🔢</span> الأسس والبديهيات – ملخص رياضي</h2>
+                <h3>قواعد التفاضل والتكامل</h3>
+                <div class="formula-box">\[\frac{dx^n}{dx}=nx^{n-1},\ \frac{d\sin x}{dx}=\cos x,\ \frac{d\cos x}{dx}=-\sin x\]\[\int x^n dx=\frac{x^{n+1}}{n+1}+c,\ \int\frac{dx}{x}=\ln x+c\]</div>
+                <div class="note"><strong>فصل المتغيرات:</strong> $\frac{dy}{dx}=\frac{\phi(y)}{\psi(x)} \Rightarrow \int\frac{dy}{\phi(y)}=\int\frac{dx}{\psi(x)}+c$.</div>
+            </section>
+
+            <section class="chapter" id="ch3">
+                <h2><span class="ch-num">📏</span> كينماتيكا الجسيم في خط مستقيم</h2>
+                <h3>الموضع، السرعة، العجلة</h3>
+                <div class="formula-box rtl">\[v=\frac{dx}{dt}=\dot{x},\quad f=\frac{dv}{dt}=\ddot{x}=v\frac{dv}{dx}=\frac12\frac{d(v^2)}{dx}\]</div>
+                <h3>حركة بعجلة منتظمة</h3>
+                <div class="formula-box">\[v=V_0+\alpha t,\quad x=V_0 t+\tfrac12\alpha t^2,\quad v^2=V_0^2+2\alpha x\]</div>
+                <h3>تحت الجاذبية</h3>
+                <p>$f=-g$، أقصى ارتفاع $V_0^2/(2g)$، زمن الطيران $2V_0/g$.</p>
+            </section>
+
+            <section class="chapter" id="ch4">
+                <h2><span class="ch-num">📐</span> كينماتيكا الجسيم في مستوى</h2>
+                <h3>الإحداثيات القطبية</h3>
+                <div class="formula-box">\[\vec{v}=(\dot{r},\,r\dot{\theta}),\quad \vec{f}=(\ddot{r}-r\dot{\theta}^2,\ r\ddot{\theta}+2\dot{r}\dot{\theta})\]</div>
+                <h3>الإحداثيات الذاتية</h3>
+                <div class="formula-box">\[\vec{v}=(\dot{s},0),\quad \vec{f}=(\ddot{s},\ \dot{s}^2/\rho),\quad \rho=\frac{(1+y'^2)^{3/2}}{|y''|}\]</div>
+            </section>
+
+            <section class="chapter" id="ch5">
+                <h2><span class="ch-num">⚖️</span> قوانين نيوتن وأنواع القوى</h2>
+                <div class="definition"><strong>قانون نيوتن الثاني:</strong> $\vec{F}=m\vec{f}$ (عند ثبوت الكتلة).</div>
+                <h3>أنواع القوى</h3>
+                <ul>
+                    <li><strong>قانون هوك:</strong> $T=kx=\frac{\lambda}{l}x$</li>
+                    <li><strong>قانون الجذب العام:</strong> $\vec{F}=G\frac{m_1 m_2}{r^2}\vec{i}$</li>
+                </ul>
+                <h3>معادلات الحركة</h3>
+                <p>كارتيزية: $m\ddot{x}=F_x,\ m\ddot{y}=F_y$ — ذاتية: $m\ddot{s}=F_t,\ m v^2/\rho=F_n$.</p>
+            </section>
+
+            <section class="chapter" id="ch6">
+                <h2><span class="ch-num">🎯</span> المقذوفات</h2>
+                <div class="formula-box">\[x=V_0 t\cos\alpha,\ y=-\tfrac12 gt^2+V_0 t\sin\alpha\]\[R=\frac{V_0^2\sin 2\alpha}{g},\ H=\frac{V_0^2\sin^2\alpha}{2g},\ T=\frac{2V_0\sin\alpha}{g}\]</div>
+                <p>أكبر مدى عند $\alpha=45^\circ$: $R_{\max}=V_0^2/g$. المدى على مستوى مائل: $R=\frac{2V_0^2\sin\alpha\cos(\alpha+\beta)}{g\cos^2\beta}$.</p>
+            </section>
+
+            <section class="chapter" id="ch7">
+                <h2><span class="ch-num">〰️</span> الحركة التوافقية البسيطة</h2>
+                <div class="formula-box">\[\ddot{x}=-\omega^2 x,\ x=a\sin(\omega t+\alpha),\ v=\pm\omega\sqrt{a^2-x^2}\]\[\tau=\frac{2\pi}{\omega},\ \nu=\frac1\tau,\ U=\tfrac12 kx^2\]</div>
+                <p><strong>بندول بسيط:</strong> $\omega=\sqrt{g/l}$، <strong>بندول مخروطي:</strong> $\omega=\sqrt{g/(l\cos\alpha)}$.</p>
+            </section>
+
+            <section class="chapter" id="ch9">
+                <h2><span class="ch-num">⚡</span> الشغل والطاقة</h2>
+                <div class="formula-box">\[U_{12}=\int\vec{F}\cdot d\vec{r},\quad T=\tfrac12 mv^2,\quad T+V=E=\text{ثابت}\]</div>
+                <p>القوة محافظة إذا $\nabla\times\vec{F}=0$، ودالة الجهد: $\vec{F}=-\nabla V$.</p>
+            </section>
+
+            <!-- ========== EXERCISE SECTIONS ========== -->
+            <hr><h2 style="text-align:center;color:var(--cr-rose);margin:25px 0;">✏️ التمارين والحلول الكاملة ✏️</h2>
+
+            <section class="chapter" id="ex-ch3">
+                <h2><span class="ch-num">ت1</span> تمارين الحركة في خط مستقيم</h2>
+                <div class="exercise-box"><strong>1)</strong> $x=a-a\cos kt$ – أوجد أقصى مسافة، السرعة والعجلة.<div class="solution">$v=ak\sin kt,\ f=ak^2\cos kt$، أقصى مسافة $2a$. العجلة كدالة في المسافة: $f=k^2(a-x)$.</div></div>
+                <div class="exercise-box"><strong>2)</strong> $V^2=ax^2+2bx+c$ – أثبت أن العجلة تتناسب مع الإزاحة.<div class="solution">بتفاضل الطرفين: $2Vf=2V(ax+b)\Rightarrow f=ax+b$.</div></div>
+                <div class="exercise-box"><strong>3)</strong> $x=a\cos kt+b\sin kt$ – أوجد العجلة والسعة.<div class="solution">$f=-k^2x$، $x_0=a,\ v_0=bk$، السعة $\sqrt{a^2+b^2}$.</div></div>
+                <div class="exercise-box"><strong>4)</strong> يقطع مسافات $x_1,x_2$ في فترتين $t_1,t_2$ بعجلة منتظمة.<div class="solution">$\alpha=\frac{2(x_2 t_1-x_1 t_2)}{t_1 t_2(t_2-t_1)}$.</div></div>
+                <div class="exercise-box"><strong>5)</strong> زمن انزلاق على وتر أملس في دائرة رأسية من أعلى نقطة.<div class="solution">$t=\sqrt{4R/g}$ ثابت لجميع الأوتار.</div></div>
+                <div class="exercise-box"><strong>6-أ)</strong> $t=ax^2+bx$ – أثبت أن العجلة $2av^3$.<div class="solution">$1=(2ax+b)v\Rightarrow f=-2av^3$.</div></div>
+                <div class="exercise-box"><strong>6-ب)</strong> $f=-kv^3$ – أثبت $v=u/(1+kxu)$ و $t=\frac12 kx^2+x/u$.<div class="solution">بفصل المتغيرات والتكامل.</div></div>
+                <div class="exercise-box"><strong>7)</strong> $v=V_0-kx$ – أوجد $x,v,f$ بدلالة $t$.<div class="solution">$x=\frac{V_0}{k}(1-e^{-kt})$، $v=V_0 e^{-kt}$، $f=-kV_0 e^{-kt}$. يسكن عند $t\to\infty$.</div></div>
+                <div class="exercise-box"><strong>8)</strong> $x=a\sqrt{v}-b$، $t=0,x=0$ – أوجد زمن تضاعف السرعة.<div class="solution">$v_0=b^2/a^2$، والعجلة $f=2v\sqrt{v}/a$.</div></div>
+            </section>
+
+            <section class="chapter" id="ex-ch4">
+                <h2><span class="ch-num">ت2</span> تمارين الحركة في مستوى</h2>
+                <div class="exercise-box"><strong>1)</strong> $x=5t,\ y=20-5t^2$ – أوجد المسار والسرعة والعجلة.<div class="solution">$y=20-x^2/5$، السرعة عند $t=0$: $5$، عند $y=0$: $7\sqrt{5}$، العجلة $10$.</div></div>
+                <div class="exercise-box"><strong>2)</strong> $x=a[2t+\sin2t],\ y=a[1-\cos2t]$ – أثبت ثبات مقدار العجلة.<div class="solution">$\ddot{x}=-4a\sin2t,\ \ddot{y}=4a\cos2t$، المقدار $4a$.</div></div>
+                <div class="exercise-box"><strong>3)</strong> $\dot{x}=a+by,\ \dot{y}=c+bx$ – أوجد معادلة المسار.<div class="solution">$(a+by)dy=(c+bx)dx$.</div></div>
+                <div class="exercise-box"><strong>4)</strong> $r=a+b\sin\theta$، $\dot{\theta}=w$ – مركبتا العجلة.<div class="solution">$f_r=w^2(a-2r)$، $f_\theta=2bw^2\cos\theta$.</div></div>
+                <div class="exercise-box"><strong>5)</strong> $f_t=1/(1+v)$، بدأ من سكون عند $s=0$.<div class="solution">$s=v^2/2+v^3/3$، $t=v+v^2/2$.</div></div>
+                <div class="exercise-box"><strong>6)</strong> $y=2x^2,\ \dot{x}=1$ – العجلة والسرعة عند $y=8$.<div class="solution">العجلة $(0,4)$، السرعة $(1,\pm8)$.</div></div>
+                <div class="exercise-box"><strong>7)</strong> $x=20t-3t^2,\ y=16t-4t^2$ – العجلة وأقصى ارتفاع.<div class="solution">العجلة $10$، أقصى ارتفاع $16$ ft عند $t=2$.</div></div>
+                <div class="exercise-box"><strong>8)</strong> $r=a^2\theta^2,\ \dot{\theta}=w$ – السرعة والعجلة بدلالة الزمن.<div class="solution">$r=a^2w^2t^2$، $\dot{r}=2a^2w^2t$.</div></div>
+            </section>
+
+            <section class="chapter" id="ex-ch5">
+                <h2><span class="ch-num">ت3</span> تمارين قوانين نيوتن</h2>
+                <div class="exercise-box"><strong>1)</strong> مقاومة $m c v^2$ – أثبت $v=V_0 e^{-cx}$.<div class="solution">$v\frac{dv}{dx}=-cv^2\Rightarrow v=V_0 e^{-cx}$.</div></div>
+                <div class="exercise-box"><strong>2)</strong> مقاومة $\lambda v+\mu v^2$ – المسافة قبل الوقوف.<div class="solution">$x=\frac{m}{\mu}\ln(1+\frac{\mu V_0}{\lambda})$.</div></div>
+                <div class="exercise-box"><strong>3)</strong> قذف رأسي بسرعة $\sqrt{g/\mu}$ في مقاومة $m\mu v^2$.<div class="solution">أقصى ارتفاع $\frac1{2\mu}\ln2$.</div></div>
+                <div class="exercise-box"><strong>5)</strong> جسم على خيط في دائرة رأسية – أقل شد $nw\Rightarrow$ أقصى شد $(n+6)w$.<div class="solution">$T=mg(3\cos\theta+c)$.</div></div>
+                <div class="exercise-box"><strong>9)</strong> كتلتان 4kg و8kg على مستوى مائل – سرعة 8kg بعد 3 ثوان.<div class="solution">$a=g/2=16$ ft/s²، $v=48$ ft/s.</div></div>
+            </section>
+
+            <section class="chapter" id="ex-ch6">
+                <h2><span class="ch-num">ت4</span> تمارين المقذوفات</h2>
+                <div class="exercise-box"><strong>1)</strong> أقصى مدى $R$ – المرور بنقطة $(R/4,R/2)$ بزاويتي 1 أو 3.<div class="solution">$3\tan^2\alpha-4\tan\alpha+1=0$.</div></div>
+                <div class="exercise-box"><strong>3)</strong> $R=\frac12 g T^2$ على مستوى مائل.<div class="solution">بالتعويض عن $T$.</div></div>
+                <div class="exercise-box"><strong>12)</strong> نسبة السرعة $\sqrt{6/7}\Rightarrow\alpha=30^\circ$.<div class="solution">$\cos\alpha=\sqrt3/2$.</div></div>
+            </section>
+
+            <section class="chapter" id="ex-ch7">
+                <h2><span class="ch-num">ت5</span> تمارين الحركة التوافقية</h2>
+                <div class="exercise-box"><strong>1)</strong> $f^2\tau^2+4\pi^2 v^2$ ثابتة – أوجد قيمتها.<div class="solution">$16\pi^4$ عند $\tau=2,a=2$.</div></div>
+                <div class="exercise-box"><strong>2)</strong> سرعة المركز 6 ft/s، عجلة عند $x=2$ تساوي 8 ft/s².<div class="solution">$\omega=2$، $a=3$ ft، $\tau=\pi$ sec.</div></div>
+                <div class="exercise-box"><strong>3)</strong> $v^2=-16x^2+32x+48$ – أثبت أنها ح.ت.ب.<div class="solution">المركز $x=1$، $\omega=4$، السعة $2$.</div></div>
+                <div class="exercise-box"><strong>4)</strong> $x=3\cos2t+4\sin2t$ – السعة والسرعة القصوى.<div class="solution">السعة $5$، $v_{\max}=10$، $f_{\max}=20$.</div></div>
+            </section>
+
+            <section class="chapter" id="ex-ch9">
+                <h2><span class="ch-num">ت6</span> تمارين الشغل والطاقة</h2>
+                <div class="exercise-box"><strong>1)</strong> طاقة الجهد لقوة $F=-k/r^2$.<div class="solution">$V=-k/r$.</div></div>
+                <div class="exercise-box"><strong>2)</strong> شغل $\vec{F}=2\vec{i}-\vec{j}-\vec{k}$ لإزاحة $\vec{r}=3\vec{i}+2\vec{j}-5\vec{k}$.<div class="solution">$U=9$.</div></div>
+                <div class="exercise-box"><strong>8)</strong> مجال $\vec{F}=-200\vec{r}/r^3$، $m=4$ lb – سرعة عند $r=2$ ft.<div class="solution">$v^2=425$، $v\approx20.6$ ft/s.</div></div>
+                <div class="exercise-box"><strong>18)</strong> كتلتان $m,M$ ببكرة – سرعة بعد مسافة $h$.<div class="solution">$v=\sqrt{2(M-\mu m)gh/(m+M)}$.</div></div>
+            </section>
+
+            <!-- ========== QUIZ SECTIONS ========== -->
+            <hr><h2 style="text-align:center;color:var(--cr-gold);margin:25px 0;">🎮 الاختبارات التفاعلية v2.1</h2>
+
+            <section class="chapter" id="quiz-all">
+                <h2><span class="ch-num">🏆</span> الاختبار الشامل (60 سؤالاً)</h2>
+                <p style="text-align:center;">يغطي جميع فصول الكتاب. <strong>يُنصح به قبل الامتحان النهائي.</strong></p>
+                <button class="btn btn-primary" onclick="startQuiz('all')" style="display:block;margin:12px auto;font-size:1rem;padding:14px 30px;">🚀 ابدأ الاختبار الشامل (60 سؤال)</button>
+                <div id="quiz-area-all" class="quiz-container" style="display:none;margin-top:16px;"></div>
+            </section>
+
+            <section class="chapter" id="quiz-ch3">
+                <h2><span class="ch-num">❓</span> اختبار: الحركة في خط مستقيم (10 أسئلة)</h2>
+                <button class="btn btn-primary" onclick="startQuiz('ch3')" style="display:block;margin:12px auto;">ابدأ الاختبار</button>
+                <div id="quiz-area-ch3" class="quiz-container" style="display:none;margin-top:16px;"></div>
+            </section>
+
+            <section class="chapter" id="quiz-ch4">
+                <h2><span class="ch-num">❓</span> اختبار: الحركة في مستوى (10 أسئلة)</h2>
+                <button class="btn btn-primary" onclick="startQuiz('ch4')" style="display:block;margin:12px auto;">ابدأ الاختبار</button>
+                <div id="quiz-area-ch4" class="quiz-container" style="display:none;margin-top:16px;"></div>
+            </section>
+
+            <section class="chapter" id="quiz-ch5">
+                <h2><span class="ch-num">❓</span> اختبار: قوانين نيوتن (10 أسئلة)</h2>
+                <button class="btn btn-primary" onclick="startQuiz('ch5')" style="display:block;margin:12px auto;">ابدأ الاختبار</button>
+                <div id="quiz-area-ch5" class="quiz-container" style="display:none;margin-top:16px;"></div>
+            </section>
+
+            <section class="chapter" id="quiz-ch6">
+                <h2><span class="ch-num">❓</span> اختبار: المقذوفات (10 أسئلة)</h2>
+                <button class="btn btn-primary" onclick="startQuiz('ch6')" style="display:block;margin:12px auto;">ابدأ الاختبار</button>
+                <div id="quiz-area-ch6" class="quiz-container" style="display:none;margin-top:16px;"></div>
+            </section>
+
+            <section class="chapter" id="quiz-ch7">
+                <h2><span class="ch-num">❓</span> اختبار: الحركة التوافقية (10 أسئلة)</h2>
+                <button class="btn btn-primary" onclick="startQuiz('ch7')" style="display:block;margin:12px auto;">ابدأ الاختبار</button>
+                <div id="quiz-area-ch7" class="quiz-container" style="display:none;margin-top:16px;"></div>
+            </section>
+
+            <section class="chapter" id="quiz-ch9">
+                <h2><span class="ch-num">❓</span> اختبار: الشغل والطاقة (10 أسئلة)</h2>
+                <button class="btn btn-primary" onclick="startQuiz('ch9')" style="display:block;margin:12px auto;">ابدأ الاختبار</button>
+                <div id="quiz-area-ch9" class="quiz-container" style="display:none;margin-top:16px;"></div>
+            </section>
+
+            <hr>
+            <div style="text-align:center;padding:20px;color:var(--text-light);">
+                <p>✨ تم بحمد الله – دليل رموز + شرح + جميع التمارين محلولة + 60 سؤالاً تفاعلياً ✨</p>
+                <p style="font-size:0.8rem;">المراجع: مبادئ الميكانيكا - د/ عفاف أحمد صبري · سلسلة شوم · مذكرات القسم</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ═══════════════════════════════════════════════
+        //  كامل بنك الأسئلة (60 سؤالاً)
+        // ═══════════════════════════════════════════════
+        const quizBank = {
+            ch3: [
+                { id: 1, question: "السرعة في الحركة في خط مستقيم تعرف بأنها:", category: "الحركة في خط مستقيم",
+                    difficulty: "easy", points: 10, hint: "المعدل الزمني لتغير الإزاحة.",
+                    options: [{ index: 0, label: "أ", text: "المشتقة الثانية للموضع", is_correct: false,
+                            explain: "المشتقة الثانية للموضع هي العجلة." }, { index: 1, label: "ب",
+                            text: "المشتقة الأولى للموضع بالنسبة للزمن", is_correct: true,
+                            explain: "السرعة هي $v = dx/dt = \\dot{x}$." }, { index: 2, label: "ج",
+                            text: "تكامل العجلة", is_correct: false,
+                            explain: "تكامل العجلة يعطي السرعة لكن التعريف المباشر هو المشتقة الأولى." },
+                        { index: 3, label: "د", text: "ميل منحنى العجلة", is_correct: false,
+                            explain: "ميل منحنى العجلة ليس تعريفاً للسرعة." }
+                    ] },
+                { id: 2, question: "في الحركة بعجلة منتظمة α، v عند أي لحظة t:", category: "الحركة في خط مستقيم",
+                    difficulty: "easy", points: 10, hint: "أي معادلة تحتوي على t بالأس 1 فقط للسرعة؟",
+                    options: [{ index: 0, label: "أ", text: "v = V₀ + ½αt²", is_correct: false,
+                            explain: "هذه معادلة المسافة." }, { index: 1, label: "ب",
+                            text: "v = V₀t + ½αt²", is_correct: false, explain: "أيضاً معادلة المسافة." },
+                        { index: 2, label: "ج", text: "v = V₀ + αt", is_correct: true,
+                            explain: "المعادلة الصحيحة: $v = V_0 + \\alpha t$." }, { index: 3, label: "د",
+                            text: "v² = V₀² + 2αx", is_correct: false,
+                            explain: "تربط السرعة بالمسافة وليس بالزمن." }
+                    ] },
+                { id: 3, question: "أقصى ارتفاع لجسم قذف رأسياً بسرعة V₀:", category: "الحركة في خط مستقيم",
+                    difficulty: "easy", points: 10, hint: "استخدم $v^2=V_0^2-2gx$ وضع $v=0$.",
+                    options: [{ index: 0, label: "أ", text: "V₀/g", is_correct: false,
+                            explain: "زمن الوصول لأقصى ارتفاع." }, { index: 1, label: "ب",
+                            text: "V₀²/(2g)", is_correct: true,
+                            explain: "$H = V_0^2/(2g)$ من $v^2 = V_0^2 - 2gy$ وعند القمة $v=0$." },
+                        { index: 2, label: "ج", text: "2V₀/g", is_correct: false, explain: "زمن الطيران الكلي." },
+                        { index: 3, label: "د", text: "V₀²/g", is_correct: false,
+                            explain: "أقصى مدى أفقي بزاوية 45°." }
+                    ] },
+                { id: 4, question: "إذا كانت $f=-kv^2$ فإن v كدالة في t:", category: "الحركة في خط مستقيم",
+                    difficulty: "medium", points: 15, hint: "افصل المتغيرات: $dv/v^2 = -k\\,dt$.",
+                    options: [{ index: 0, label: "أ", text: "$v=V_0 e^{-kt}$", is_correct: false,
+                            explain: "نتيجة $f=-kv$." }, { index: 1, label: "ب",
+                            text: "$v=V_0/(1+kV_0 t)$", is_correct: true,
+                            explain: "بالتكامل: $-1/v = -kt + C$، وبالشروط الابتدائية نجد $v=V_0/(1+kV_0 t)$." },
+                        { index: 2, label: "ج", text: "$v=V_0-kt$", is_correct: false,
+                            explain: "نتيجة عجلة ثابتة." }, { index: 3, label: "د",
+                            text: "$v=V_0(1-e^{-kt})$", is_correct: false, explain: "صيغة مختلفة." }
+                    ] },
+                { id: 5, question: "العلاقة بين $v^2$ و$x$ عندما $f=-k/x^2$:", category: "الحركة في خط مستقيم",
+                    difficulty: "medium", points: 15, hint: "استخدم $v\\,dv/dx = -k/x^2$.",
+                    options: [{ index: 0, label: "أ", text: "$v^2=V_0^2+2k(1/l-1/x)$", is_correct: false,
+                            explain: "الإشارة خطأ." }, { index: 1, label: "ب",
+                            text: "$v^2=V_0^2-2k(1/l-1/x)$", is_correct: true,
+                            explain: "من $v\\,dv=-k/x^2\\,dx$ والتكامل." }, { index: 2, label: "ج",
+                            text: "$v=V_0-k/x$", is_correct: false, explain: "غير صحيح بعدياً." },
+                        { index: 3, label: "د", text: "$v^2=2k/x$", is_correct: false, explain: "ناقصة." }
+                    ] },
+                { id: 6, question: "صورة أخرى للعجلة: $f=$", category: "الحركة في خط مستقيم", difficulty: "easy",
+                    points: 10, hint: "تذكر علاقة العجلة بالمشتقة بالنسبة للموضع.",
+                    options: [{ index: 0, label: "أ", text: "$dv/dx$", is_correct: false,
+                            explain: "$f=dv/dt$ وليس $dv/dx$." }, { index: 1, label: "ب",
+                            text: "$v\\,dv/dx = \\frac12 d(v^2)/dx$", is_correct: true,
+                            explain: "$f = dv/dt = (dv/dx)(dx/dt) = v\\,dv/dx$." }, { index: 2, label: "ج",
+                            text: "$dx/dv$", is_correct: false, explain: "مقلوب." }, { index: 3, label: "د",
+                            text: "$\\int v\\,dt$", is_correct: false, explain: "ليس تعريفاً للعجلة." }
+                    ] },
+                { id: 7, question: "زمن الصعود لأقصى ارتفاع تحت الجاذبية:", category: "الحركة في خط مستقيم",
+                    difficulty: "easy", points: 10, hint: "عند أقصى ارتفاع $v=0$.",
+                    options: [{ index: 0, label: "أ", text: "$V_0/g$", is_correct: true,
+                            explain: "بوضع $v=0$ في $v=V_0-gt$ نحصل على $t=V_0/g$." }, { index: 1, label: "ب",
+                            text: "$2V_0/g$", is_correct: false, explain: "زمن الطيران الكلي." },
+                        { index: 2, label: "ج", text: "$V_0^2/(2g)$", is_correct: false, explain: "أقصى ارتفاع." },
+                        { index: 3, label: "د", text: "$V_0/(2g)$", is_correct: false, explain: "خطأ." }
+                    ] },
+                { id: 8, question: "المساحة تحت منحنى ($v$ مقابل $t$) تمثل:", category: "الحركة في خط مستقيم",
+                    difficulty: "easy", points: 10, hint: "$\\int v\\,dt = x$.",
+                    options: [{ index: 0, label: "أ", text: "العجلة", is_correct: false,
+                            explain: "ميل منحنى $v$-$t$ يمثل العجلة." }, { index: 1, label: "ب",
+                            text: "المسافة المقطوعة", is_correct: true,
+                            explain: "$\\int v\\,dt = x$ وهي المسافة." }, { index: 2, label: "ج",
+                            text: "السرعة المتوسطة", is_correct: false, explain: "المسافة/الزمن." },
+                        { index: 3, label: "د", text: "معدل تغير العجلة", is_correct: false, explain: "غير صحيح." }
+                    ] },
+                { id: 9, question: "عندما $f=0$ و $v\\neq0$ فهذا يعني أن:", category: "الحركة في خط مستقيم",
+                    difficulty: "medium", points: 15, hint: "فكر في النهايات العظمى للسرعة.",
+                    options: [{ index: 0, label: "أ", text: "الجسيم يسكن", is_correct: false,
+                            explain: "السكون عند $v=0$." }, { index: 1, label: "ب", text: "السرعة نهاية عظمى",
+                            is_correct: true,
+                            explain: "إذا تلاشت العجلة والسرعة موجودة فالسرعة تمر بنهاية عظمى." },
+                        { index: 2, label: "ج", text: "الإزاحة نهاية عظمى", is_correct: false,
+                            explain: "الإزاحة نهاية عظمى عند $v=0$ و $f<0$." }, { index: 3, label: "د",
+                            text: "العجلة ثابتة", is_correct: false, explain: "$f=0$ تعني معدومة." }
+                    ] },
+                { id: 10, question: "العلاقة العكسية $v = \\int f\\,dt + c$ صحيحة لأن:", category: "الحركة في خط مستقيم",
+                    difficulty: "easy", points: 10, hint: "التكامل عكس التفاضل.",
+                    options: [{ index: 0, label: "أ", text: "السرعة مشتقة العجلة", is_correct: false,
+                            explain: "العكس هو الصحيح." }, { index: 1, label: "ب",
+                            text: "العجلة مشتقة السرعة", is_correct: true,
+                            explain: "بما أن $f=dv/dt$ فإن $v=\\int f\\,dt$." }, { index: 2, label: "ج",
+                            text: "السرعة تكامل الموضع", is_correct: false,
+                            explain: "السرعة مشتقة الموضع." }, { index: 3, label: "د",
+                            text: "العجلة تكامل السرعة", is_correct: false, explain: "العكس." }
+                    ] }
+            ],
+            ch4: [
+                { id: 20, question: "متجه السرعة في الإحداثيات القطبية:", category: "الحركة في مستوى",
+                    difficulty: "easy", points: 10, hint: "مركبتان فقط: اتجاه $r$ واتجاه $\\theta$.",
+                    options: [{ index: 0, label: "أ", text: "$(\\dot{r}, r\\ddot{\\theta})$", is_correct: false,
+                            explain: "$r\\ddot{\\theta}$ جزء من العجلة." }, { index: 1, label: "ب",
+                            text: "$(\\dot{r}, r\\dot{\\theta})$", is_correct: true,
+                            explain: "السرعة: مركبة مركزية $\\dot{r}$ وعمودية $r\\dot{\\theta}$." },
+                        { index: 2, label: "ج", text: "$(\\ddot{r}, r\\dot{\\theta})$", is_correct: false,
+                            explain: "$\\ddot{r}$ جزء من العجلة." }, { index: 3, label: "د",
+                            text: "$(\\ddot{r}-r\\dot{\\theta}^2, r\\ddot{\\theta}+2\\dot{r}\\dot{\\theta})$",
+                            is_correct: false, explain: "مركبات العجلة وليس السرعة." }
+                    ] },
+                { id: 21, question: "نصف قطر التقوس $\\rho$:", category: "الحركة في مستوى", difficulty: "medium",
+                    points: 15, hint: "البسط $(1+y'^2)^{3/2}$.",
+                    options: [{ index: 0, label: "أ", text: "$(1+y')/|y''|$", is_correct: false,
+                            explain: "ناقص الأس." }, { index: 1, label: "ب",
+                            text: "$(1+y'^2)^{3/2}/|y''|$", is_correct: true,
+                            explain: "الصيغة القياسية لنصف قطر التقوس." }, { index: 2, label: "ج",
+                            text: "$|y''|/(1+y'^2)$", is_correct: false, explain: "مقلوبة." }, { index: 3,
+                            label: "د", text: "$(1+y'')/y'$", is_correct: false, explain: "خطأ." }
+                    ] },
+                { id: 22, question: "العجلة المركزية في حركة دائرية منتظمة:", category: "الحركة في مستوى",
+                    difficulty: "easy", points: 10, hint: "$a_c = v^2/r = r\\omega^2$.",
+                    options: [{ index: 0, label: "أ", text: "$a\\ddot{\\theta}$", is_correct: false,
+                            explain: "العجلة المماسية (صفر)." }, { index: 1, label: "ب",
+                            text: "$a\\dot{\\theta}$", is_correct: false, explain: "السرعة الخطية." },
+                        { index: 2, label: "ج", text: "$a\\dot{\\theta}^2$", is_correct: true,
+                            explain: "$a_c = a\\omega^2 = v^2/a$." }, { index: 3, label: "د",
+                            text: "$2a\\dot{\\theta}$", is_correct: false, explain: "غير صحيح." }
+                    ] },
+                { id: 23, question: "السرعة الزاوية $\\omega$ بدلالة $v$ والزاوية $\\phi$:", category: "الحركة في مستوى",
+                    difficulty: "medium", points: 15, hint: "تعتمد على المركبة العمودية فقط.",
+                    options: [{ index: 0, label: "أ", text: "$\\omega = v\\sin\\phi / r$", is_correct: true,
+                            explain: "$\\omega = v_\\perp / r$." }, { index: 1, label: "ب",
+                            text: "$\\omega = v\\cos\\phi / r$", is_correct: false,
+                            explain: "هذه $\\dot{r}$." }, { index: 2, label: "ج", text: "$\\omega = v r\\sin\\phi$",
+                            is_correct: false, explain: "غير صحيح بعدياً." }, { index: 3, label: "د",
+                            text: "$\\omega = v/r$", is_correct: false, explain: "حالة خاصة $\\phi=90^\\circ$." }
+                    ] },
+                { id: 24, question: "العجلة العمودية في الإحداثيات الذاتية:", category: "الحركة في مستوى",
+                    difficulty: "medium", points: 15, hint: "$f_n = v^2/\\rho$.",
+                    options: [{ index: 0, label: "أ", text: "$d^2s/dt^2$", is_correct: false,
+                            explain: "المركبة المماسية." }, { index: 1, label: "ب", text: "$v^2/\\rho$",
+                            is_correct: true, explain: "العجلة العمودية = $v^2/\\rho$." }, { index: 2, label: "ج",
+                            text: "$v\\,dv/ds$", is_correct: false, explain: "المركبة المماسية." },
+                        { index: 3, label: "د", text: "$\\rho\\,d^2s/dt^2$", is_correct: false,
+                        explain: "غير صحيح." }
+                    ] },
+                { id: 25, question: "$\\dot{x}$ بدلالة الإحداثيات القطبية:", category: "الحركة في مستوى",
+                    difficulty: "medium", points: 15, hint: "استخدم قاعدة التفاضل للجداء.",
+                    options: [{ index: 0, label: "أ", text: "$\\dot{r}\\cos\\theta + r\\dot{\\theta}\\sin\\theta$",
+                            is_correct: false, explain: "الإشارة خطأ." }, { index: 1, label: "ب",
+                            text: "$\\dot{r}\\cos\\theta - r\\dot{\\theta}\\sin\\theta$", is_correct: true,
+                            explain: "$\\dot{x}=d/dt(r\\cos\\theta)=\\dot{r}\\cos\\theta-r\\dot{\\theta}\\sin\\theta$."
+                        }, { index: 2, label: "ج", text: "$\\dot{r}\\sin\\theta + r\\dot{\\theta}\\cos\\theta$",
+                            is_correct: false, explain: "هذه $\\dot{y}$." }, { index: 3, label: "د",
+                            text: "$\\ddot{r}\\cos\\theta - r\\ddot{\\theta}\\sin\\theta$", is_correct: false,
+                            explain: "مشتقة ثانية." }
+                    ] },
+                { id: 26, question: "مركبة العجلة العمودية في الإحداثيات القطبية:", category: "الحركة في مستوى",
+                    difficulty: "medium", points: 15, hint: "$\\frac{1}{r}\\frac{d}{dt}(r^2\\dot{\\theta})$.",
+                    options: [{ index: 0, label: "أ", text: "$r\\ddot{\\theta}$", is_correct: false,
+                            explain: "ناقص $2\\dot{r}\\dot{\\theta}$." }, { index: 1, label: "ب",
+                            text: "$r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta}$", is_correct: true,
+                            explain: "المركبة العمودية = $r\\ddot{\\theta}+2\\dot{r}\\dot{\\theta}$." },
+                        { index: 2, label: "ج", text: "$\\ddot{r} - r\\dot{\\theta}^2$", is_correct: false,
+                            explain: "المركبة المركزية." }, { index: 3, label: "د",
+                            text: "$\\dot{r}\\dot{\\theta}$", is_correct: false, explain: "غير صحيح." }
+                    ] },
+                { id: 27, question: "حركة دائرية بسرعة زاوية ثابتة $\\omega$ – العجلة:", category: "الحركة في مستوى",
+                    difficulty: "easy", points: 10, hint: "$\\ddot{\\theta}=0$.",
+                    options: [{ index: 0, label: "أ", text: "نحو المركز ومقدارها $a\\omega^2$", is_correct: true,
+                            explain: "عندما $\\ddot{\\theta}=0$، العجلة مركزية = $a\\omega^2$." },
+                        { index: 1, label: "ب", text: "في اتجاه المماس", is_correct: false,
+                            explain: "العجلة المماسية = $a\\ddot{\\theta}=0$." }, { index: 2, label: "ج",
+                            text: "صفر", is_correct: false, explain: "العجلة المركزية موجودة." },
+                        { index: 3, label: "د", text: "$a\\omega$ للخارج", is_correct: false,
+                        explain: "خطأ." }
+                    ] },
+                { id: 28, question: "السرعة في الإحداثيات الذاتية:", category: "الحركة في مستوى", difficulty: "easy",
+                    points: 10, hint: "السرعة كلها في اتجاه المماس.",
+                    options: [{ index: 0, label: "أ", text: "$(\\dot{s}, 0)$", is_correct: true,
+                            explain: "السرعة = $(\\dot{s},0)$ في اتجاه المماس." }, { index: 1, label: "ب",
+                            text: "$(\\dot{s}, \\dot{s}\\dot{\\psi})$", is_correct: false,
+                            explain: "ليست صيغة السرعة." }, { index: 2, label: "ج", text: "$(0, \\dot{s})$",
+                            is_correct: false, explain: "المركبات معكوسة." }, { index: 3, label: "د",
+                            text: "$(\\dot{s}, \\dot{s}/\\rho)$", is_correct: false, explain: "غير صحيح." }
+                    ] },
+                { id: 29, question: "$x=5t, y=20-5t^2$ – معادلة المسار:", category: "الحركة في مستوى",
+                    difficulty: "easy", points: 10, hint: "احذف $t$.",
+                    options: [{ index: 0, label: "أ", text: "$y=20-x^2/5$", is_correct: true,
+                            explain: "$t=x/5$ ⇒ $y=20-5(x/5)^2=20-x^2/5$." }, { index: 1, label: "ب",
+                            text: "$y=20-5x^2$", is_correct: false, explain: "نسيت القسمة على 25." },
+                        { index: 2, label: "ج", text: "$y=20+x^2/5$", is_correct: false, explain: "الإشارة خطأ." },
+                        { index: 3, label: "د", text: "$x=20-y^2/5$", is_correct: false,
+                        explain: "المتغيرات معكوسة." }
+                    ] }
+            ],
+            ch5: [
+                { id: 30, question: "قانون نيوتن الثاني (ثبوت الكتلة):", category: "قوانين نيوتن", difficulty: "easy",
+                    points: 10, hint: "القوة = الكتلة × العجلة.",
+                    options: [{ index: 0, label: "أ", text: "$F=mv$", is_correct: false,
+                            explain: "كمية الحركة." }, { index: 1, label: "ب", text: "$F=m\\,dv/dt$",
+                            is_correct: true, explain: "$F=mf$ حيث $f$ العجلة." }, { index: 2, label: "ج",
+                            text: "$F=dp/dt$ فقط للكتلة المتغيرة", is_correct: false,
+                            explain: "صحيح لكن $m\\,dv/dt$ أبسط." }, { index: 3, label: "د",
+                            text: "$F=m\\,d^2x/dt^2$ فقط في بعد واحد", is_correct: false,
+                            explain: "حالة خاصة." }
+                    ] },
+                { id: 31, question: "قانون هوك: الشد $T$ يتناسب مع:", category: "قوانين نيوتن", difficulty: "easy",
+                    points: 10, hint: "التمدد عن الطول الأصلي.",
+                    options: [{ index: 0, label: "أ", text: "الطول الكلي", is_correct: false,
+                            explain: "ليس الطول الكلي." }, { index: 1, label: "ب",
+                            text: "الاستطالة عن الطول الطبيعي", is_correct: true,
+                            explain: "$T=kx = (\\lambda/l)x$." }, { index: 2, label: "ج",
+                            text: "مربع الاستطالة", is_correct: false, explain: "تناسب خطي." },
+                        { index: 3, label: "د", text: "السرعة", is_correct: false, explain: "لا علاقة." }
+                    ] },
+                { id: 32, question: "معادلة الحركة العمودية في الإحداثيات الذاتية:", category: "قوانين نيوتن",
+                    difficulty: "medium", points: 15, hint: "$f_n = v^2/\\rho$.",
+                    options: [{ index: 0, label: "أ", text: "$m\\,d^2s/dt^2 = F_t$", is_correct: false,
+                            explain: "المماسية." }, { index: 1, label: "ب", text: "$m\\,v^2/\\rho = F_n$",
+                            is_correct: true, explain: "العمودية = $mv^2/\\rho$." }, { index: 2, label: "ج",
+                            text: "$m\\,dv/dt = F_n$", is_correct: false, explain: "$F_n$ ليست مع $dv/dt$." },
+                        { index: 3, label: "د", text: "$m\\rho v^2 = F_t$", is_correct: false,
+                        explain: "خطأ." }
+                    ] },
+                { id: 33, question: "قانون الجذب العام:", category: "قوانين نيوتن", difficulty: "easy", points: 10,
+                    hint: "تتناسب عكسياً مع مربع المسافة.",
+                    options: [{ index: 0, label: "أ", text: "$F=G m_1 m_2 / r$", is_correct: false,
+                            explain: "المقام $r^2$." }, { index: 1, label: "ب",
+                            text: "$F=G m_1 m_2 / r^2$", is_correct: true, explain: "قانون نيوتن للجذب العام." },
+                        { index: 2, label: "ج", text: "$F=G m_1 m_2 r^2$", is_correct: false,
+                            explain: "تناسب عكسي." }, { index: 3, label: "د", text: "$F=G m_1 m_2 / r^3$",
+                            is_correct: false, explain: "الأس 3 خطأ." }
+                    ] },
+                { id: 34, question: "مبدأ بقاء كمية الحركة الخطية:", category: "قوانين نيوتن", difficulty: "easy",
+                    points: 10, hint: "$F=0 \\Rightarrow mv=$ ثابت.",
+                    options: [{ index: 0, label: "أ", text: "السرعة تتغير", is_correct: false,
+                            explain: "$F=0$ فلا تغير." }, { index: 1, label: "ب", text: "$mv=$ ثابت",
+                            is_correct: true, explain: "إذا $F=d(mv)/dt=0$ فإن $mv$ ثابت." }, { index: 2,
+                            label: "ج", text: "العجلة ثابتة", is_correct: false, explain: "$f=0$." },
+                        { index: 3, label: "د", text: "المسافة ثابتة", is_correct: false, explain: "غير صحيح." }
+                    ] },
+                { id: 35, question: "قانون نيوتن الأول نتيجة لـ:", category: "قوانين نيوتن", difficulty: "easy", points: 10,
+                    hint: "$F=0$ في القانون الثاني.",
+                    options: [{ index: 0, label: "أ", text: "القانون الثالث", is_correct: false,
+                            explain: "الفعل ورد الفعل." }, { index: 1, label: "ب",
+                            text: "القانون الثاني عندما $F=0$", is_correct: true,
+                            explain: "عند $F=0$: $dv/dt=0\\Rightarrow v=$ ثابت." }, { index: 2, label: "ج",
+                            text: "قانون هوك", is_correct: false, explain: "لا علاقة." }, { index: 3, label: "د",
+                            text: "قانون الجذب العام", is_correct: false, explain: "لا علاقة." }
+                    ] },
+                { id: 36, question: "المركبة المركزية للقوة في الإحداثيات القطبية:", category: "قوانين نيوتن",
+                    difficulty: "medium", points: 15, hint: "$F_r = m(\\ddot{r}-r\\dot{\\theta}^2)$.",
+                    options: [{ index: 0, label: "أ", text: "$m r\\ddot{\\theta}$", is_correct: false,
+                            explain: "جزء من العمودية." }, { index: 1, label: "ب",
+                            text: "$m(\\ddot{r}-r\\dot{\\theta}^2)$", is_correct: true,
+                            explain: "$F_r = m a_r$." }, { index: 2, label: "ج",
+                            text: "$m(r\\ddot{\\theta}+2\\dot{r}\\dot{\\theta})$", is_correct: false,
+                            explain: "العمودية." }, { index: 3, label: "د", text: "$m\\dot{r}$", is_correct: false,
+                            explain: "غير صحيح." }
+                    ] },
+                { id: 37, question: "قانون نيوتن الثالث:", category: "قوانين نيوتن", difficulty: "easy", points: 10,
+                    hint: "لكل فعل رد فعل...",
+                    options: [{ index: 0, label: "أ", text: "القوة تتناسب مع العجلة", is_correct: false,
+                            explain: "القانون الثاني." }, { index: 1, label: "ب",
+                            text: "لكل فعل رد فعل مساوٍ ومضاد", is_correct: true, explain: "نص القانون الثالث." },
+                        { index: 2, label: "ج", text: "الجسم يبقى على حالته", is_correct: false,
+                            explain: "القانون الأول." }, { index: 3, label: "د", text: "$F=ma$", is_correct: false,
+                            explain: "القانون الثاني." }
+                    ] },
+                { id: 38, question: "إذا كان أقصى شد $10w$، فأقل شد:", category: "قوانين نيوتن", difficulty: "medium",
+                    points: 15, hint: "$T_{\\max}=T_{\\min}+6w$.",
+                    options: [{ index: 0, label: "أ", text: "$4w$", is_correct: true,
+                            explain: "$10w = T_{\\min}+6w \\Rightarrow T_{\\min}=4w$." }, { index: 1, label: "ب",
+                            text: "$6w$", is_correct: false, explain: "الفرق." }, { index: 2, label: "ج",
+                            text: "$3w$", is_correct: false, explain: "خطأ." }, { index: 3, label: "د",
+                            text: "$5w$", is_correct: false, explain: "خطأ." }
+                    ] },
+                { id: 39, question: "الشد $T$ في خيط دائرة رأسية عند زاوية $\\theta$:", category: "قوانين نيوتن",
+                    difficulty: "medium", points: 15, hint: "$T=mg(3\\cos\\theta+c)$.",
+                    options: [{ index: 0, label: "أ", text: "$mg\\cos\\theta$", is_correct: false,
+                            explain: "المركبة الشعاعية للوزن فقط." }, { index: 1, label: "ب",
+                            text: "$mg(3\\cos\\theta+c)$", is_correct: true,
+                            explain: "من معادلة الحركة والطاقة." }, { index: 2, label: "ج",
+                            text: "$mg\\sin\\theta$", is_correct: false, explain: "المركبة المماسية." },
+                        { index: 3, label: "د", text: "$mg(2\\cos\\theta-1)$", is_correct: false,
+                        explain: "حالة خاصة." }
+                    ] }
+            ],
+            ch6: [
+                { id: 40, question: "أقصى مدى أفقي يتحقق عند زاوية قذف:", category: "المقذوفات", difficulty: "easy",
+                    points: 10, hint: "$\\sin 2\\alpha = 1$.",
+                    options: [{ index: 0, label: "أ", text: "30°", is_correct: false, explain: "مدى أقل." },
+                        { index: 1, label: "ب", text: "45°", is_correct: true,
+                            explain: "$\\sin 90^\\circ=1$ ⇒ $R_{\\max}=V_0^2/g$." }, { index: 2, label: "ج",
+                            text: "60°", is_correct: false, explain: "نفس مدى 30°." }, { index: 3, label: "د",
+                            text: "90°", is_correct: false, explain: "مدى صفر." }
+                    ] },
+                { id: 41, question: "زمن طيران مقذوف على مستوى أفقي:", category: "المقذوفات", difficulty: "easy",
+                    points: 10, hint: "ضع $y=0$.",
+                    options: [{ index: 0, label: "أ", text: "$V_0\\sin\\alpha/g$", is_correct: false,
+                            explain: "زمن الصعود." }, { index: 1, label: "ب",
+                            text: "$2V_0\\sin\\alpha/g$", is_correct: true,
+                            explain: "$T = 2V_0\\sin\\alpha/g$." }, { index: 2, label: "ج",
+                            text: "$V_0^2\\sin2\\alpha/g$", is_correct: false, explain: "المدى." },
+                        { index: 3, label: "د", text: "$V_0\\cos\\alpha/g$", is_correct: false, explain: "خطأ." }
+                    ] },
+                { id: 42, question: "معادلة مسار المقذوف:", category: "المقذوفات", difficulty: "medium", points: 15,
+                    hint: "الحد التربيعي سالب للجاذبية.",
+                    options: [{ index: 0, label: "أ", text: "$y=x\\tan\\alpha+gx^2/(2V_0^2\\cos^2\\alpha)$",
+                            is_correct: false, explain: "الإشارة خطأ." }, { index: 1, label: "ب",
+                            text: "$y=x\\tan\\alpha-gx^2/(2V_0^2\\cos^2\\alpha)$", is_correct: true,
+                            explain: "معادلة قطع مكافئ." }, { index: 2, label: "ج",
+                            text: "$y=V_0 t\\sin\\alpha$", is_correct: false, explain: "بارامترية." },
+                        { index: 3, label: "د", text: "$y=-\\frac12 gt^2$", is_correct: false,
+                        explain: "سقوط حر." }
+                    ] },
+                { id: 43, question: "أقصى ارتفاع لمقذوف:", category: "المقذوفات", difficulty: "easy", points: 10,
+                    hint: "عند القمة $v_y=0$.",
+                    options: [{ index: 0, label: "أ", text: "$V_0^2/(2g)$", is_correct: false,
+                            explain: "للقذف الرأسي." }, { index: 1, label: "ب",
+                            text: "$V_0^2\\sin^2\\alpha/(2g)$", is_correct: true,
+                            explain: "$H = (V_0\\sin\\alpha)^2/(2g)$." }, { index: 2, label: "ج",
+                            text: "$V_0^2\\sin2\\alpha/g$", is_correct: false, explain: "المدى." },
+                        { index: 3, label: "د", text: "$V_0\\sin\\alpha/g$", is_correct: false,
+                        explain: "زمن الصعود." }
+                    ] },
+                { id: 44, question: "المدى على مستوى مائل بزاوية $\\beta$:", category: "المقذوفات", difficulty: "hard",
+                    points: 20, hint: "يجب مراعاة مركبات الجاذبية.",
+                    options: [{ index: 0, label: "أ", text: "$V_0^2\\sin2\\alpha/(g\\cos\\beta)$", is_correct: false,
+                            explain: "غير مكتملة." }, { index: 1, label: "ب",
+                            text: "$2V_0^2\\sin\\alpha\\cos(\\alpha+\\beta)/(g\\cos^2\\beta)$", is_correct: true,
+                            explain: "الصيغة الصحيحة." }, { index: 2, label: "ج",
+                            text: "$V_0^2\\sin2\\alpha/g$", is_correct: false,
+                            explain: "للمستوى الأفقي فقط." }, { index: 3, label: "د",
+                            text: "$2V_0\\sin\\alpha/g$", is_correct: false, explain: "ليس مدى." }
+                    ] },
+                { id: 45, question: "زاويتان تعطيان نفس المدى الأفقي:", category: "المقذوفات", difficulty: "medium",
+                    points: 15, hint: "$\\alpha$ و $90^\\circ-\\alpha$.",
+                    options: [{ index: 0, label: "أ", text: "$\\alpha$ و $90^\\circ-\\alpha$", is_correct: true,
+                            explain: "$\\sin2\\alpha=\\sin(180^\\circ-2\\alpha)=\\sin2(90^\\circ-\\alpha)$." },
+                        { index: 1, label: "ب", text: "$\\alpha$ و $45^\\circ-\\alpha$", is_correct: false,
+                            explain: "لا تعطي نفس المدى." }, { index: 2, label: "ج", text: "$\\alpha$ و $2\\alpha$",
+                            is_correct: false, explain: "خطأ." }, { index: 3, label: "د",
+                            text: "$\\alpha$ و $180^\\circ-\\alpha$", is_correct: false, explain: "ليست زاوية قذف." }
+                    ] },
+                { id: 46, question: "سرعة المقذوف عند ارتفاع $y$:", category: "المقذوفات", difficulty: "medium", points: 15,
+                    hint: "حفظ الطاقة.",
+                    options: [{ index: 0, label: "أ", text: "$v=V_0-gt$", is_correct: false,
+                            explain: "السرعة الرأسية فقط." }, { index: 1, label: "ب",
+                            text: "$v^2=V_0^2-2gy$", is_correct: true,
+                            explain: "من $\\frac12 mv^2+mgy=\\frac12 mV_0^2$." }, { index: 2, label: "ج",
+                            text: "$v=V_0\\cos\\alpha$", is_correct: false, explain: "المركبة الأفقية فقط." },
+                        { index: 3, label: "د", text: "$v^2=V_0^2+2gy$", is_correct: false, explain: "إشارة خطأ." }
+                    ] },
+                { id: 47, question: "أكبر مدى على مستوى مائل عند زاوية:", category: "المقذوفات", difficulty: "hard",
+                    points: 20, hint: "نصف الزاوية بين المستوى والرأسي.",
+                    options: [{ index: 0, label: "أ", text: "$\\alpha=\\frac12(\\pi/2-\\beta)$", is_correct: true,
+                            explain: "زاوية القذف المثلى = نصف الزاوية بين المستوى والرأسي." }, { index: 1, label: "ب",
+                            text: "$\\alpha=45^\\circ$", is_correct: false, explain: "للأفقي فقط." },
+                        { index: 2, label: "ج", text: "$\\alpha=\\beta$", is_correct: false, explain: "خطأ." },
+                        { index: 3, label: "د", text: "$\\alpha=\\pi/2-\\beta$", is_correct: false,
+                        explain: "خطأ." }
+                    ] },
+                { id: 48, question: "إحداثيات أقصى ارتفاع:", category: "المقذوفات", difficulty: "medium", points: 15,
+                    hint: "يحدث عند منتصف المدى.",
+                    options: [{ index: 0, label: "أ", text: "$(R, H)$", is_correct: false,
+                            explain: "نهاية المدى." }, { index: 1, label: "ب", text: "$(R/2, H)$", is_correct: true,
+                            explain: "$x_B=R/2,\\ y_B=H$." }, { index: 2, label: "ج", text: "$(R/4, H/2)$",
+                            is_correct: false, explain: "خطأ." }, { index: 3, label: "د", text: "$(0, H)$",
+                            is_correct: false, explain: "خطأ." }
+                    ] },
+                { id: 49, question: "أقصى ارتفاع إذا $\\vec{V}_0=a\\vec{i}+b\\vec{j}$:", category: "المقذوفات",
+                    difficulty: "medium", points: 15, hint: "$b$ هي المركبة الرأسية.",
+                    options: [{ index: 0, label: "أ", text: "$a^2/(2g)$", is_correct: false,
+                            explain: "$a$ أفقية." }, { index: 1, label: "ب", text: "$b^2/(2g)$",
+                            is_correct: true, explain: "$H=(V_0\\sin\\alpha)^2/(2g)=b^2/(2g)$." }, { index: 2,
+                            label: "ج", text: "$(a^2+b^2)/(2g)$", is_correct: false,
+                            explain: "للقذف الرأسي بالسرعة الكلية." }, { index: 3, label: "د", text: "$ab/g$",
+                            is_correct: false, explain: "خطأ." }
+                    ] }
+            ],
+            ch7: [
+                { id: 50, question: "المعادلة التفاضلية للحركة التوافقية البسيطة:", category: "الحركة التوافقية",
+                    difficulty: "easy", points: 10, hint: "العجلة تتناسب مع الإزاحة بإشارة سالبة.",
+                    options: [{ index: 0, label: "أ", text: "$\\ddot{x}=-\\omega x$", is_correct: false,
+                            explain: "ناقص $\\omega^2$." }, { index: 1, label: "ب",
+                            text: "$\\ddot{x}=-\\omega^2 x$", is_correct: true,
+                            explain: "$\\ddot{x}=-\\omega^2 x$ حيث $\\omega^2=k/m$." }, { index: 2, label: "ج",
+                            text: "$\\ddot{x}=\\omega^2 x$", is_correct: false, explain: "الإشارة خطأ." },
+                        { index: 3, label: "د", text: "$\\ddot{x}=-kx$", is_correct: false,
+                            explain: "$k/m=\\omega^2$." }
+                    ] },
+                { id: 51, question: "الزمن الدوري لبندول بسيط:", category: "الحركة التوافقية", difficulty: "easy",
+                    points: 10, hint: "كلما زاد الطول زاد الزمن.",
+                    options: [{ index: 0, label: "أ", text: "$\\tau=2\\pi\\sqrt{g/l}$", is_correct: false,
+                            explain: "مقلوب." }, { index: 1, label: "ب", text: "$\\tau=2\\pi\\sqrt{l/g}$",
+                            is_correct: true, explain: "$\\tau=2\\pi/\\omega=2\\pi\\sqrt{l/g}$." }, { index: 2,
+                            label: "ج", text: "$\\tau=\\sqrt{l/g}$", is_correct: false, explain: "ناقص $2\\pi$." },
+                        { index: 3, label: "د", text: "$\\tau=1/(2\\pi)\\sqrt{g/l}$", is_correct: false,
+                            explain: "التردد." }
+                    ] },
+                { id: 52, question: "طاقة الوضع في الحركة التوافقية:", category: "الحركة التوافقية", difficulty: "easy",
+                    points: 10, hint: "تكامل $F=-kx$.",
+                    options: [{ index: 0, label: "أ", text: "$kx$", is_correct: false, explain: "ليست خطية." },
+                        { index: 1, label: "ب", text: "$\\frac12 kx^2$", is_correct: true,
+                            explain: "$U=\\frac12 kx^2$." }, { index: 2, label: "ج", text: "$kx^2$",
+                            is_correct: false, explain: "ناقص $\\frac12$." }, { index: 3, label: "د",
+                            text: "$\\frac12 mv^2$", is_correct: false, explain: "طاقة الحركة." }
+                    ] },
+                { id: 53, question: "السعة $a$ في الحركة التوافقية:", category: "الحركة التوافقية", difficulty: "easy",
+                    points: 10, hint: "عند $v=0$.",
+                    options: [{ index: 0, label: "أ", text: "أقصى سرعة", is_correct: false,
+                            explain: "$v_{\\max}=\\omega a$." }, { index: 1, label: "ب",
+                            text: "أقصى إزاحة عن المركز", is_correct: true,
+                            explain: "السعة $a$ هي أقصى إزاحة، عندها $v=0$." }, { index: 2, label: "ج",
+                            text: "نصف أقصى إزاحة", is_correct: false, explain: "السعة كاملة." }, { index: 3,
+                            label: "د", text: "الإزاحة عند المركز", is_correct: false, explain: "$x=0$." }
+                    ] },
+                { id: 54, question: "التردد $\\nu$:", category: "الحركة التوافقية", difficulty: "easy", points: 10,
+                    hint: "مقلوب الزمن الدوري.",
+                    options: [{ index: 0, label: "أ", text: "$\\nu=2\\pi/\\omega$", is_correct: false,
+                            explain: "الزمن الدوري." }, { index: 1, label: "ب", text: "$\\nu=\\omega/(2\\pi)$",
+                            is_correct: true, explain: "$\\nu=1/\\tau=\\omega/(2\\pi)$." }, { index: 2, label: "ج",
+                            text: "$\\nu=\\omega/\\pi$", is_correct: false, explain: "خطأ." }, { index: 3,
+                            label: "د", text: "$\\nu=2\\pi\\omega$", is_correct: false, explain: "خطأ." }
+                    ] },
+                { id: 55, question: "البندول المخروطي: $\\omega$ بدلالة $\\alpha$:", category: "الحركة التوافقية",
+                    difficulty: "medium", points: 15, hint: "كلما زادت $\\omega$ زادت $\\alpha$.",
+                    options: [{ index: 0, label: "أ", text: "$\\omega=\\sqrt{g/l\\cos\\alpha}$", is_correct: false,
+                            explain: "مقلوب." }, { index: 1, label: "ب",
+                            text: "$\\omega=\\sqrt{g/(l\\cos\\alpha)}$", is_correct: true,
+                            explain: "من $T\\cos\\alpha=mg$ و $T\\sin\\alpha=ml\\omega^2\\sin\\alpha$." },
+                        { index: 2, label: "ج", text: "$\\omega=\\sqrt{g/l}$", is_correct: false,
+                            explain: "للبندول البسيط." }, { index: 3, label: "د",
+                            text: "$\\omega=g/(l\\cos\\alpha)$", is_correct: false, explain: "ناقص الجذر." }
+                    ] },
+                { id: 56, question: "$x=A\\cos\\omega t+B\\sin\\omega t$ – السعة:", category: "الحركة التوافقية",
+                    difficulty: "medium", points: 15, hint: "$\\sqrt{A^2+B^2}$.",
+                    options: [{ index: 0, label: "أ", text: "$A+B$", is_correct: false, explain: "ليست مجموعاً." },
+                        { index: 1, label: "ب", text: "$\\sqrt{A^2+B^2}$", is_correct: true,
+                            explain: "بإعادة كتابة $x=\\sqrt{A^2+B^2}\\sin(\\omega t+\\phi)$." }, { index: 2,
+                            label: "ج", text: "$A-B$", is_correct: false, explain: "خطأ." }, { index: 3,
+                            label: "د", text: "$(A+B)/2$", is_correct: false, explain: "خطأ." }
+                    ] },
+                { id: 57, question: "السرعة عند مركز الذبذبة ($x=0$):", category: "الحركة التوافقية", difficulty: "easy",
+                    points: 10, hint: "$v=\\pm\\omega\\sqrt{a^2-x^2}$.",
+                    options: [{ index: 0, label: "أ", text: "صفر", is_correct: false,
+                            explain: "السرعة صفر عند $x=\\pm a$." }, { index: 1, label: "ب", text: "$\\omega a$",
+                            is_correct: true, explain: "$v_{\\max}=\\omega a$ عند المركز." }, { index: 2,
+                            label: "ج", text: "$\\omega^2 a$", is_correct: false, explain: "العجلة القصوى." },
+                        { index: 3, label: "د", text: "$a/\\omega$", is_correct: false, explain: "خطأ." }
+                    ] },
+                { id: 58, question: "وحدة $\\omega$ في الحركة التوافقية:", category: "الحركة التوافقية", difficulty: "easy",
+                    points: 5, hint: "تردد زاوي.",
+                    options: [{ index: 0, label: "أ", text: "sec", is_correct: false, explain: "وحدة الزمن." },
+                        { index: 1, label: "ب", text: "rad/sec", is_correct: true,
+                            explain: "$\\omega$ تردد زاوي (راديان/ثانية)." }, { index: 2, label: "ج",
+                            text: "Hz", is_correct: false, explain: "وحدة التردد $\\nu$." }, { index: 3,
+                            label: "د", text: "cm/sec", is_correct: false, explain: "وحدة السرعة." }
+                    ] },
+                { id: 59, question: "العلاقة بين $\\omega$ و $\\tau$:", category: "الحركة التوافقية", difficulty: "easy",
+                    points: 5, hint: "$\\tau$ زمن دورة كاملة.",
+                    options: [{ index: 0, label: "أ", text: "$\\omega=\\tau/(2\\pi)$", is_correct: false,
+                            explain: "مقلوب." }, { index: 1, label: "ب", text: "$\\omega=2\\pi\\tau$",
+                            is_correct: false, explain: "مقلوب." }, { index: 2, label: "ج",
+                            text: "$\\omega=2\\pi/\\tau$", is_correct: true,
+                            explain: "$\\tau=2\\pi/\\omega \\Rightarrow \\omega=2\\pi/\\tau$." }, { index: 3,
+                            label: "د", text: "$\\omega=\\tau$", is_correct: false, explain: "خطأ." }
+                    ] }
+            ],
+            ch9: [
+                { id: 60, question: "الشغل المبذول بقوة $F$ على مسار $C$:", category: "الشغل والطاقة", difficulty: "easy",
+                    points: 10, hint: "جداء قياسي للقوة في الإزاحة.",
+                    options: [{ index: 0, label: "أ", text: "$\\int F\\cdot dr$", is_correct: true,
+                            explain: "الشغل = $\\int \\vec{F}\\cdot d\\vec{r}$." }, { index: 1, label: "ب",
+                            text: "$\\int F\\times dr$", is_correct: false, explain: "جداء متجهي." },
+                        { index: 2, label: "ج", text: "$\\int F\\,dr$", is_correct: false,
+                            explain: "ناقص الاتجاه." }, { index: 3, label: "د", text: "$\\int F\\,dt$",
+                            is_correct: false, explain: "الدفع." }
+                    ] },
+                { id: 61, question: "مبدأ ثبوت الطاقة:", category: "الشغل والطاقة", difficulty: "easy", points: 10,
+                    hint: "الطاقة الكلية = ثابت.",
+                    options: [{ index: 0, label: "أ", text: "$T-V=$ ثابت", is_correct: false,
+                            explain: "الإشارة خطأ." }, { index: 1, label: "ب", text: "$T+V=$ ثابت",
+                            is_correct: true, explain: "$E=T+V=$ ثابت في النظام المحافظ." }, { index: 2,
+                            label: "ج", text: "$T\\times V=$ ثابت", is_correct: false, explain: "ليس جداء." },
+                        { index: 3, label: "د", text: "$T/V=$ ثابت", is_correct: false, explain: "ليس نسبة." }
+                    ] },
+                { id: 62, question: "شرط القوة المحافظة في 3D:", category: "الشغل والطاقة", difficulty: "medium",
+                    points: 15, hint: "الدوران = صفر.",
+                    options: [{ index: 0, label: "أ", text: "$\\nabla\\cdot F=0$", is_correct: false,
+                            explain: "تباعد عديم المصدر." }, { index: 1, label: "ب", text: "$\\nabla\\times F=0$",
+                            is_correct: true, explain: "دوران القوة = صفر ⇒ محافظة." }, { index: 2, label: "ج",
+                            text: "$\\nabla F=0$", is_correct: false, explain: "غير كاف." }, { index: 3,
+                            label: "د", text: "$F=\\nabla V$", is_correct: false, explain: "$F=-\\nabla V$." }
+                    ] },
+                { id: 63, question: "طاقة الحركة لجسيم:", category: "الشغل والطاقة", difficulty: "easy", points: 10,
+                    hint: "$T=\\frac12 mv^2$.",
+                    options: [{ index: 0, label: "أ", text: "$mv$", is_correct: false, explain: "كمية الحركة." },
+                        { index: 1, label: "ب", text: "$\\frac12 mv^2$", is_correct: true,
+                            explain: "$T=\\frac12 mv^2$." }, { index: 2, label: "ج", text: "$mv^2$",
+                            is_correct: false, explain: "ناقص $\\frac12$." }, { index: 3, label: "د",
+                            text: "$mgh$", is_correct: false, explain: "طاقة وضع." }
+                    ] },
+                { id: 64, question: "العلاقة بين $F$ المحافظة و $V$:", category: "الشغل والطاقة", difficulty: "medium",
+                    points: 15, hint: "القوة = سالب تدرج الجهد.",
+                    options: [{ index: 0, label: "أ", text: "$F=\\nabla V$", is_correct: false,
+                            explain: "الإشارة خطأ." }, { index: 1, label: "ب", text: "$F=-\\nabla V$",
+                            is_correct: true, explain: "$\\vec{F}=-\\nabla V$." }, { index: 2, label: "ج",
+                            text: "$F=V$", is_correct: false, explain: "خطأ." }, { index: 3, label: "د",
+                            text: "$F=dV/dt$", is_correct: false, explain: "خطأ." }
+                    ] },
+                { id: 65, question: "شغل الاحتكاك على سطح أفقي:", category: "الشغل والطاقة", difficulty: "easy",
+                    points: 10, hint: "الشغل سالب.",
+                    options: [{ index: 0, label: "أ", text: "$\\mu mgd$", is_correct: false,
+                            explain: "الشغل سالب." }, { index: 1, label: "ب", text: "$-\\mu mgd$",
+                            is_correct: true, explain: "قوة الاحتكاك $\\mu mg$ مضادة للحركة." }, { index: 2,
+                            label: "ج", text: "$\\mu mg/d$", is_correct: false, explain: "خطأ." }, { index: 3,
+                            label: "د", text: "$mgd$", is_correct: false, explain: "بدون $\\mu$." }
+                    ] },
+                { id: 66, question: "طاقة الجهد لقوة $F=-k/r^2$:", category: "الشغل والطاقة", difficulty: "medium",
+                    points: 15, hint: "$V=-\\int F\\,dr$.",
+                    options: [{ index: 0, label: "أ", text: "$V=k/r$", is_correct: false, explain: "إشارة خطأ." },
+                        { index: 1, label: "ب", text: "$V=-k/r$", is_correct: true,
+                            explain: "$V=-\\int(-k/r^2)dr=-k/r$." }, { index: 2, label: "ج",
+                            text: "$V=-k/r^2$", is_correct: false, explain: "التكامل يعطي $1/r$." },
+                        { index: 3, label: "د", text: "$V=k/r^2$", is_correct: false, explain: "خطأ." }
+                    ] },
+                { id: 67, question: "مبدأ الشغل والطاقة:", category: "الشغل والطاقة", difficulty: "easy", points: 10,
+                    hint: "الشغل = $\\Delta T$.",
+                    options: [{ index: 0, label: "أ", text: "الشغل $=T_2\\times T_1$", is_correct: false,
+                            explain: "ليس جداء." }, { index: 1, label: "ب", text: "الشغل $=T_2-T_1$",
+                            is_correct: true, explain: "$U_{12}=T_2-T_1$." }, { index: 2, label: "ج",
+                            text: "الشغل $=T_1-T_2$", is_correct: false, explain: "معكوس." }, { index: 3,
+                            label: "د", text: "الشغل $=(T_1+T_2)/2$", is_correct: false, explain: "خطأ." }
+                    ] },
+                { id: 68, question: "الطاقة الكلية $E$ في نظام محافظ:", category: "الشغل والطاقة", difficulty: "easy",
+                    points: 10, hint: "لا تتغير مع الزمن.",
+                    options: [{ index: 0, label: "أ", text: "تزداد", is_correct: false, explain: "ثابتة." },
+                        { index: 1, label: "ب", text: "ثابتة دائماً", is_correct: true,
+                            explain: "$E=T+V=$ ثابت." }, { index: 2, label: "ج", text: "تتناقص", is_correct: false,
+                            explain: "في وجود قوى تبديدية فقط." }, { index: 3, label: "د", text: "صفر",
+                            is_correct: false, explain: "ليس بالضرورة." }
+                    ] },
+                { id: 69, question: "شرط محافظة القوة في بعدين:", category: "الشغل والطاقة", difficulty: "medium",
+                    points: 15, hint: "$\\partial P/\\partial y = \\partial Q/\\partial x$.",
+                    options: [{ index: 0, label: "أ", text: "$\\partial P/\\partial x=\\partial Q/\\partial y$",
+                            is_correct: false, explain: "معكوس." }, { index: 1, label: "ب",
+                            text: "$\\partial P/\\partial y=\\partial Q/\\partial x$", is_correct: true,
+                            explain: "الشرط الكافي (لمجال بسيط الاتصال)." }, { index: 2, label: "ج",
+                            text: "$P=Q$", is_correct: false, explain: "ليس شرطاً." }, { index: 3, label: "د",
+                            text: "$\\partial P/\\partial x+\\partial Q/\\partial y=0$", is_correct: false,
+                            explain: "شرط آخر." }
+                    ] }
+            ]
+        };
+
+        // Build combined bank
+        quizBank.all = [];
+        for (let key in quizBank) {
+            if (key !== 'all' && Array.isArray(quizBank[key])) {
+                quizBank.all = quizBank.all.concat(quizBank[key]);
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  QUIZ SESSION
+        // ═══════════════════════════════════════════════════════
+        const quizSession = {
+            quizKey: null,
+            questions: [],
+            currentIndex: 0,
+            startTime: null,
+            answers: {},
+            qStatus: [],
+            score: 0,
+            correctCount: 0,
+            wrongCount: 0,
+            skippedCount: 0,
+            hintsUsed: 0,
+            streak: 0,
+            maxStreak: 0,
+            timerInterval: null,
+            elapsedSeconds: 0,
+            state: 'fresh'
+        };
+
+        function deepCloneQuestions(arr) { return JSON.parse(JSON.stringify(arr)); }
+
+        function resetSession() {
+            quizSession.answers = {};
+            quizSession.qStatus = new Array(quizSession.questions.length).fill("unanswered");
+            quizSession.currentIndex = 0;
+            quizSession.startTime = Date.now();
+            quizSession.score = 0;
+            quizSession.correctCount = 0;
+            quizSession.wrongCount = 0;
+            quizSession.skippedCount = 0;
+            quizSession.hintsUsed = 0;
+            quizSession.streak = 0;
+            quizSession.maxStreak = 0;
+            quizSession.state = 'fresh';
+            clearInterval(quizSession.timerInterval);
+            quizSession.elapsedSeconds = 0;
+            startTimer();
+        }
+
+        function startTimer() {
+            quizSession.timerInterval = setInterval(() => {
+                quizSession.elapsedSeconds = Math.floor((Date.now() - quizSession.startTime) / 1000);
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const el = document.getElementById('quizTimer');
+            if (!el) return;
+            const m = Math.floor(quizSession.elapsedSeconds / 60);
+            const s = quizSession.elapsedSeconds % 60;
+            el.textContent = `⏱️ ${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+        }
+
+        function stopTimer() { clearInterval(quizSession.timerInterval); }
+
+        function startQuiz(key) {
+            if (!quizBank[key] || quizBank[key].length === 0) {
+                alert('لا توجد أسئلة متاحة لهذا الفصل بعد.');
+                return;
+            }
+            quizSession.quizKey = key;
+            quizSession.questions = deepCloneQuestions(quizBank[key]);
+            for (let i = quizSession.questions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [quizSession.questions[i], quizSession.questions[j]] = [quizSession.questions[j], quizSession.questions[
+                    i]];
+            }
+            resetSession();
+            const area = document.getElementById('quiz-area-' + key);
+            if (area) { area.style.display = 'block';
+                area.scrollIntoView({ behavior: 'smooth' }); }
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const area = document.getElementById('quiz-area-' + quizSession.quizKey);
+            if (!area) return;
+            const q = quizSession.questions[quizSession.currentIndex];
+            if (!q) { area.innerHTML =
+                    '<p style="text-align:center;">لا توجد أسئلة. <button class="btn btn-primary" onclick="startQuiz(\'' +
+                    quizSession.quizKey + '\')">إعادة التحميل</button></p>'; return; }
+            const qStatus = quizSession.qStatus[quizSession.currentIndex];
+            const isAnswered = qStatus === "correct" || qStatus === "wrong";
+            const total = quizSession.questions.length;
+            let navHTML = '<div class="quiz-navigator">';
+            quizSession.questions.forEach((_, idx) => {
+                const st = quizSession.qStatus[idx];
+                let cls = 'nav-bubble';
+                if (idx === quizSession.currentIndex) cls += ' current';
+                else if (st === 'correct') cls += ' correct';
+                else if (st === 'wrong') cls += ' wrong';
+                else if (st === 'skipped') cls += ' skipped';
+                else cls += ' unanswered';
+                navHTML +=
+                    `<div class="${cls}" onclick="navigateTo(${idx})" title="السؤال ${idx+1}">${idx+1}</div>`;
+            });
+            navHTML += '</div>';
+            let optHTML = '<div class="options-container">';
+            q.options.forEach(opt => {
+                let cardClass = 'option-card';
+                let badgeText = '';
+                if (isAnswered) {
+                    cardClass += ' expanded';
+                    const ans = quizSession.answers[quizSession.currentIndex];
+                    if (opt.is_correct) { cardClass += ' correct';
+                        badgeText = 'الإجابة الصحيحة ✓'; } else if (opt.index === ans.chosen) { cardClass +=
+                            ' wrong';
+                        badgeText = 'إجابتك ✗'; } else { cardClass += ' silent-wrong';
+                        badgeText = 'إجابة خاطئة ✗'; }
+                }
+                optHTML +=
+                    `<div class="${cardClass}" onclick="handleAnswer(${opt.index})"><div class="option-header"><span class="option-bullet">${opt.label}</span><span class="option-text">${opt.text}</span>${badgeText?`<span class="option-badge">${badgeText}</span>`:''}</div><div class="option-explanation">${opt.explain}</div></div>`;
+            });
+            optHTML += '</div>';
+            const isLast = quizSession.currentIndex === total - 1;
+            area.innerHTML = `
+            <div class="quiz-header"><span class="q-meta">س ${quizSession.currentIndex+1}/${total} | ${q.category||''} | ${q.difficulty==='hard'?'🌟🌟🌟':q.difficulty==='medium'?'🌟🌟':'🌟'}</span><span class="q-timer" id="quizTimer">⏱️ 00:00</span>${quizSession.streak>=3?`<span class="streak-badge">🔥 Streak ${quizSession.streak}!</span>`:''}</div>${navHTML}
+            <div class="question-text">${q.question}</div>${optHTML}
+            <div id="hintArea" style="margin-top:8px;"></div>
+            <div class="quiz-footer"><button class="btn" onclick="navigateTo(${quizSession.currentIndex-1})" ${quizSession.currentIndex===0?'disabled':''}>◄ السابق</button><div>${!isAnswered&&qStatus!=='skipped'?`<button class="btn btn-hint" id="hintBtn" onclick="showHint()" ${q.hint_used?'disabled':''}>💡 تلميح</button> <button class="btn" onclick="skipQuestion()">⊘ تخطي</button>`:''}</div><button class="btn btn-next" onclick="${isLast?'endQuiz()':`navigateTo(${quizSession.currentIndex+1})`}">${isLast?'إنهاء ✓':'التالي ►'}</button></div>
+            <div style="text-align:center;margin-top:12px;"><button class="btn btn-primary" onclick="endQuiz()">إنهاء الاختبار</button></div>`;
+            updateTimerDisplay();
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise([area]).catch(function(){});
+            }
+        }
+
+        function navigateTo(index) {
+            if (index < 0 || index >= quizSession.questions.length) return;
+            quizSession.currentIndex = index;
+            renderQuestion();
+            document.getElementById('quiz-area-' + quizSession.quizKey).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleAnswer(chosenIdx) {
+            const qStatus = quizSession.qStatus[quizSession.currentIndex];
+            if (qStatus === "correct" || qStatus === "wrong") return;
+            const q = quizSession.questions[quizSession.currentIndex];
+            const chosen = q.options.find(o => o.index === chosenIdx);
+            const isCorrect = chosen.is_correct;
+            quizSession.answers[quizSession.currentIndex] = { chosen: chosenIdx, is_correct: isCorrect,
+                hint_used: q.hint_used || false };
+            if (isCorrect) {
+                quizSession.qStatus[quizSession.currentIndex] = "correct";
+                quizSession.correctCount++;
+                quizSession.streak++;
+                if (quizSession.streak > quizSession.maxStreak) quizSession.maxStreak = quizSession.streak;
+                let pts = q.points || 10;
+                if (q.hint_used) pts = Math.floor(pts / 2);
+                if (quizSession.streak >= 3 && quizSession.streak <= 5) pts += Math.floor(pts * 0.2);
+                quizSession.score += pts;
+            } else {
+                quizSession.qStatus[quizSession.currentIndex] = "wrong";
+                quizSession.wrongCount++;
+                quizSession.streak = 0;
+            }
+            renderQuestion();
+            saveQuizProgress();
+        }
+
+        function showHint() {
+            const q = quizSession.questions[quizSession.currentIndex];
+            if (q.hint_used) return;
+            q.hint_used = true;
+            quizSession.hintsUsed++;
+            const btn = document.getElementById('hintBtn');
+            if (btn) btn.disabled = true;
+            const ha = document.getElementById('hintArea');
+            if (ha) {
+                ha.innerHTML = `<div class="hint-box">💡 <strong>تلميح:</strong> ${q.hint}</div>`;
+                if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                    MathJax.typesetPromise([ha]).catch(function(){});
+                }
+            }
+            saveQuizProgress();
+        }
+
+        function skipQuestion() {
+            quizSession.qStatus[quizSession.currentIndex] = "skipped";
+            quizSession.skippedCount++;
+            if (quizSession.currentIndex < quizSession.questions.length - 1) navigateTo(quizSession.currentIndex +
+                1);
+            else renderQuestion();
+            saveQuizProgress();
+        }
+
+        function endQuiz() {
+            const unanswered = quizSession.qStatus.filter(s => s === "unanswered").length;
+            if (unanswered > 0 && !confirm(`يوجد ${unanswered} أسئلة غير مجاب عليها. إنهاء؟`)) return;
+            stopTimer();
+            showResults();
+        }
+
+        function showResults() {
+            const area = document.getElementById('quiz-area-' + quizSession.quizKey);
+            if (!area) return;
+            const total = quizSession.questions.length;
+            const maxPossible = quizSession.questions.reduce((s, q) => s + (q.points || 10), 0);
+            const pct = maxPossible > 0 ? Math.round((quizSession.score / maxPossible) * 100) : 0;
+            let grade, gc;
+            if (pct >= 90) { grade = 'ممتاز! 🌟';
+                gc = 'excellent'; } else if (pct >= 70) { grade = 'جيد جداً! 👏';
+                gc = 'good'; } else if (pct >= 50) { grade = 'جيد 👍';
+                gc = 'fair'; } else { grade = 'حاول مرة أخرى 💪';
+                gc = 'poor'; }
+            let wrongHTML = '';
+            quizSession.questions.forEach((q, idx) => {
+                if (quizSession.qStatus[idx] === 'wrong') {
+                    const ans = quizSession.answers[idx];
+                    const ch = q.options.find(o => o.index === ans.chosen);
+                    const cr = q.options.find(o => o.is_correct);
+                    wrongHTML +=
+                        `<div class="review-item"><p><strong>❓ ${q.question}</strong></p><p>❌ إجابتك: <span style="color:var(--wrong);">${ch.label}. ${ch.text}</span></p><p>✅ الصحيحة: <span style="color:var(--correct);">${cr.label}. ${cr.text}</span></p><p>📖 ${cr.explain}</p></div>`;
+                }
+            });
+            area.innerHTML = `
+            <div class="result-card"><h2>🎯 نتيجة الاختبار</h2><div class="big-score">${quizSession.score}/${maxPossible}</div><div class="bar-container"><div class="bar-fill" style="width:${pct}%;"></div></div><p>${pct}%</p><div class="grade ${gc}">${grade}</div><hr><p>✅ صحيحة: <strong>${quizSession.correctCount}</strong> | ❌ خاطئة: <strong>${quizSession.wrongCount}</strong> | ⊘ تخطي: <strong>${quizSession.skippedCount}</strong></p><p>💡 تلميحات: <strong>${quizSession.hintsUsed}</strong> | 🔥 أعلى Streak: <strong>${quizSession.maxStreak}</strong></p><p>⏱️ الوقت: ${Math.floor(quizSession.elapsedSeconds/60)}:${String(quizSession.elapsedSeconds%60).padStart(2,'0')}</p><hr>${wrongHTML?`<h3>📋 الأسئلة الخاطئة:</h3>${wrongHTML}`:'<p>🎉 لا توجد أخطاء!</p>'}<div style="margin-top:16px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;"><button class="btn btn-next" onclick="retryWrongOnly()">🔁 إعادة الخاطئة</button><button class="btn btn-primary" onclick="startQuiz('${quizSession.quizKey}')">🔄 إعادة الاختبار</button><button class="btn" onclick="shareResult(${pct})">📤 مشاركة</button></div></div>`;
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise([area]).catch(function(){});
+            }
+            localStorage.removeItem('quizProgress');
+        }
+
+        function retryWrongOnly() {
+            const wq = [];
+            quizSession.questions.forEach((q, idx) => { if (quizSession.qStatus[idx] === 'wrong') wq.push(q); });
+            if (wq.length === 0) { alert('لا توجد أخطاء! 🎉'); return; }
+            quizSession.questions = deepCloneQuestions(wq);
+            resetSession();
+            const area = document.getElementById('quiz-area-' + quizSession.quizKey);
+            if (area) area.style.display = 'block';
+            renderQuestion();
+        }
+
+        function shareResult(pct) {
+            const text = `🎯 حصلت على ${pct}% في اختبار الديناميكا التفاعلي!`;
+            if (navigator.share) {
+                navigator.share({ title: 'نتيجتي في اختبار الديناميكا', text: text }).catch(function(){});
+            } else {
+                prompt('انسخ النتيجة:', text);
+            }
+        }
+
+        function saveQuizProgress() {
+            if (!quizSession.quizKey) return;
+            const progress = { quizKey: quizSession.quizKey, currentIndex: quizSession.currentIndex,
+                score: quizSession.score, correctCount: quizSession.correctCount, wrongCount: quizSession
+                    .wrongCount, skippedCount: quizSession.skippedCount, hintsUsed: quizSession.hintsUsed,
+                streak: quizSession.streak, maxStreak: quizSession.maxStreak, qStatus: quizSession.qStatus,
+                answers: quizSession.answers, elapsedSeconds: quizSession.elapsedSeconds };
+            localStorage.setItem('quizProgress', JSON.stringify(progress));
+            const ind = document.getElementById('saveIndicator');
+            if (ind) { ind.classList.add('show');
+                setTimeout(() => ind.classList.remove('show'), 2000); }
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  GENERAL UI
+        // ═══════════════════════════════════════════════════════
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const btn = document.getElementById('darkToggle');
+            const isDark = document.body.classList.contains('dark-mode');
+            btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+            localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+        }
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('darkToggle').textContent = '☀️ Light';
+        }
+
+        function changeFontSize(delta) {
+            let current = parseFloat(getComputedStyle(document.body).fontSize);
+            if (delta === 0) { document.body.style.fontSize = '16px';
+                localStorage.setItem('fontSize', '16'); } else {
+                let ns = current + delta;
+                if (ns >= 12 && ns <= 24) { document.body.style.fontSize = ns + 'px';
+                    localStorage.setItem('fontSize', ns.toString()); }
+            }
+        }
+        const savedFont = localStorage.getItem('fontSize');
+        if (savedFont) document.body.style.fontSize = savedFont + 'px';
+
+        function resetAllProgress() {
+            if (confirm('مسح كل التقدم المحفوظ (الاختبارات، الوضع الليلي، حجم الخط)؟')) {
+                localStorage.clear();
+                document.body.style.fontSize = '16px';
+                document.body.classList.remove('dark-mode');
+                document.getElementById('darkToggle').textContent = '🌙 Dark';
+                alert('تم المسح.');
+            }
+        }
+
+        const topBtn = document.getElementById('topBtn');
+        window.addEventListener('scroll', () => { topBtn.style.display = window.scrollY > 500 ? 'block' : 'none'; });
+        const sections = document.querySelectorAll('section.chapter');
+        const navLinks = document.querySelectorAll('.sidebar-nav li a');
+        window.addEventListener('scroll', () => {
+            let cur = '';
+            sections.forEach(s => { if (s.getBoundingClientRect().top <= 150) cur = s.id; });
+            navLinks.forEach(l => { l.classList.remove('active'); if (l.getAttribute('href') === '#' + cur) l
+                    .classList.add('active'); });
+        });
+        navLinks.forEach(l => l.addEventListener('click', e => {
+            e.preventDefault();
+            const t = document.getElementById(l.getAttribute('href').substring(1));
+            if (t) t.scrollIntoView({ behavior: 'smooth' });
+            if (window.innerWidth < 768) document.querySelector('.sidebar').classList.remove('open');
+        }));
+    </script>
+</body>
+</html>
